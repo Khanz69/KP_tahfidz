@@ -1,0 +1,18 @@
+{
+  "Tahun_Ajaran": 2026,
+  "Start_Date": "2026-07-01",
+  "UTS": "2026-09-15",
+  "UAS": "2026-12-10",
+  "Default Progress":{
+    "Juz":30,
+    "Surah":78,
+    "Halaman":0
+  },
+  "Target Mingguan Minimum(baris)":18,
+  "Program":{
+    "1":30,
+    "2":29,
+    "3":28,
+    "4":1
+  }
+}

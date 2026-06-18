@@ -5,29 +5,34 @@ use CodeIgniter\Router\RouteCollection;
 /**
  * @var RouteCollection $routes
  */
+$routes->get('/', 'Home::index');
+$routes->get('/Service', 'Service::index');
+$routes->get('/About', 'Home::About_me');
 
-// Authentication (public)
-$routes->get('/', 'AuthController::login');
-$routes->get('/login', 'AuthController::login');
-$routes->post('/login', 'AuthController::loginCheck');
-$routes->get('/logout', 'AuthController::logout');
 
-// Protected routes (require auth)
-$routes->group('', ['filter' => 'auth'], function($routes) {
-    // Dashboard Routes
-    $routes->get('/dashboard', 'Dashboard::index');
-    $routes->get('/dashboard/export', 'Dashboard::export');
+// Untuk Proses Debug
+$routes->get('/test', 'Debug\Haruna::index');
+$routes->get('/test/Santri', 'Debug\Haruna::debugSantri');
+$routes->get('/test/hafalan', 'PreProcess::Genesis');
+$routes->get('/test/user', 'PreProcess::Genesis2');
+$routes->get('/inputhandle', 'KerjaPraktik\InputHandle::index');
+
+$routes->get('/inputhandle/tambah', 'KerjaPraktik\InputHandle::tambah');
+$routes->post('/inputhandle/input', 'KerjaPraktik\InputHandle::input');
+$routes->get('/surah', 'Surah::index');
+#$routes->get('/KP', 'KerjaPraktik\PreProcess::index');
+$routes->get('/KP', 'KerjaPraktik\PreProcess::Get_DataSMA');
+
+
+// Fixed Routes
+// Dashboard
+
+// Santri Routes
+$routes->get('/dashboard','KerjaPraktik\Distribute::index');
 
 $routes->group('santri', function($routes) {
-    $routes->get('/', 'Santri::index');
-    $routes->get('create', 'Santri::create');
-    $routes->post('store', 'Santri::store');
-    $routes->get('detail/(:num)', 'Santri::detail/$1');
-    $routes->get('edit/(:num)', 'Santri::edit/$1');
-    $routes->post('update/(:num)', 'Santri::update/$1');
-    $routes->delete('delete/(:num)', 'Santri::delete/$1');
+    $routes->get('/', 'KerjaPraktik\Distribute::santri');
 });
-
 
 // Hafalan Routes
 $routes->group('hafalan', function($routes) {
@@ -38,21 +43,4 @@ $routes->group('hafalan', function($routes) {
     $routes->post('update/(:num)', 'Hafalan::update/$1');
     $routes->get('delete/(:num)', 'Hafalan::delete/$1');
     $routes->get('filter', 'Hafalan::filter');
-});
-
-// Laporan Routes
-$routes->group('laporan', function($routes) {
-    $routes->get('/', 'Laporan::index');
-    $routes->get('create', 'Laporan::create');
-    $routes->post('store', 'Laporan::store');
-    $routes->get('edit/(:num)', 'Laporan::edit/$1');
-    $routes->post('update/(:num)', 'Laporan::update/$1');
-    $routes->get('delete/(:num)', 'Laporan::delete/$1');
-    $routes->get('jenis/(:alpha)', 'Laporan::jenis/$1');
-    $routes->get('print/(:num)', 'Laporan::print/$1');
-});
-
-// Default route (fallback)
-$routes->get('/home', 'Home::index');
-
 });

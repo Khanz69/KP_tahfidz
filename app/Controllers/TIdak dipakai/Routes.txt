@@ -1,0 +1,17 @@
+// ============================================
+// RESTful API Routes untuk Notes
+// ============================================
+$routes->group('api', function($routes) {
+    // Custom Endpoints (harus didefinisikan SEBELUM route dengan parameter dinamis)
+    $routes->get('notes/search', 'NotesApiController::search'); // dengan query parameter ?keyword=...
+    $routes->get('notes/search/(:any)', 'NotesApiController::search/$1');
+    $routes->get('notes/tingkat/(:num)', 'NotesApiController::getByTingkat/$1');
+    $routes->get('notes/kondisi/(:num)', 'NotesApiController::getByKondisi/$1');
+    
+    // CRUD Operations (route dengan parameter dinamis di akhir)
+    $routes->get('notes', 'NotesApiController::index');
+    $routes->post('notes', 'NotesApiController::create');
+    $routes->get('notes/(:num)', 'NotesApiController::show/$1');
+    $routes->put('notes/(:num)', 'NotesApiController::update/$1');
+    $routes->delete('notes/(:num)', 'NotesApiController::delete/$1');
+});
