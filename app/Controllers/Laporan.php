@@ -157,10 +157,11 @@ class Laporan extends BaseController
         $data = [
             'title' => 'Laporan ' . ucfirst($jenis) . ' - Sistem Monitoring Tahfidz',
             'laporan' => $this->laporanModel->getLaporanByJenis($jenis),
+            'hafalan' => $this->hafalanModel->getHafalanWithSantri(),
             'jenis' => $jenis
         ];
 
-        return view('laporan/jenis', $data);
+        return view('laporan/index', $data);
     }
 
     public function print($id)

@@ -3,6 +3,8 @@
 <?= $this->section('content') ?>
 
 <?php
+    $laporan = $laporan ?? [];
+    $hafalan = $hafalan ?? [];
     $openEditId = $openEditId ?? null;
     $prefillHafalanId = $prefillHafalanId ?? null;
     $errorBag = session('errors') ?? [];

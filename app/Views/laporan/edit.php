@@ -2,6 +2,11 @@
 
 <?= $this->section('content') ?>
 
+<?php
+    $laporan = $laporan ?? [];
+    $hafalan = $hafalan ?? [];
+?>
+
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h2 class="h4 mb-0">
         <i class="bi bi-file-gear me-2"></i>

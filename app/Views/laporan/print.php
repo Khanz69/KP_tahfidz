@@ -135,7 +135,7 @@
                     </div>
                 </div>
 
-                <?php if ($laporan['keterangan']): ?>
+                <?php if (!empty($laporan['keterangan'])): ?>
                 <div class="card mt-3">
                     <div class="card-header bg-warning text-dark">
                         <h5 class="mb-0">

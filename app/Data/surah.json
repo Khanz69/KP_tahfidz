@@ -1,0 +1,804 @@
+[
+  {
+    "No_Surah": 1,
+    "Nama_Surah": "Al-Fatihah",
+    "Page_Start": 1,
+    "Page_End": 1,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 2,
+    "Nama_Surah": "Al-Baqarah",
+    "Page_Start": 2,
+    "Page_End": 49,
+    "Total_Page": 48
+  },
+  {
+    "No_Surah": 3,
+    "Nama_Surah": "Ali 'Imran",
+    "Page_Start": 50,
+    "Page_End": 76,
+    "Total_Page": 27
+  },
+  {
+    "No_Surah": 4,
+    "Nama_Surah": "An-Nisa",
+    "Page_Start": 77,
+    "Page_End": 106,
+    "Total_Page": 30
+  },
+  {
+    "No_Surah": 5,
+    "Nama_Surah": "Al-Ma'idah",
+    "Page_Start": 106,
+    "Page_End": 127,
+    "Total_Page": 22
+  },
+  {
+    "No_Surah": 6,
+    "Nama_Surah": "Al-An'am",
+    "Page_Start": 128,
+    "Page_End": 150,
+    "Total_Page": 23
+  },
+  {
+    "No_Surah": 7,
+    "Nama_Surah": "Al-A'raf",
+    "Page_Start": 151,
+    "Page_End": 176,
+    "Total_Page": 26
+  },
+  {
+    "No_Surah": 8,
+    "Nama_Surah": "Al-Anfal",
+    "Page_Start": 177,
+    "Page_End": 186,
+    "Total_Page": 10
+  },
+  {
+    "No_Surah": 9,
+    "Nama_Surah": "At-Taubah",
+    "Page_Start": 187,
+    "Page_End": 207,
+    "Total_Page": 21
+  },
+  {
+    "No_Surah": 10,
+    "Nama_Surah": "Yunus",
+    "Page_Start": 208,
+    "Page_End": 221,
+    "Total_Page": 14
+  },
+  {
+    "No_Surah": 11,
+    "Nama_Surah": "Hud",
+    "Page_Start": 221,
+    "Page_End": 235,
+    "Total_Page": 15
+  },
+  {
+    "No_Surah": 12,
+    "Nama_Surah": "Yusuf",
+    "Page_Start": 235,
+    "Page_End": 248,
+    "Total_Page": 14
+  },
+  {
+    "No_Surah": 13,
+    "Nama_Surah": "Ar-Ra'd",
+    "Page_Start": 249,
+    "Page_End": 255,
+    "Total_Page": 7
+  },
+  {
+    "No_Surah": 14,
+    "Nama_Surah": "Ibrahim",
+    "Page_Start": 255,
+    "Page_End": 261,
+    "Total_Page": 7
+  },
+  {
+    "No_Surah": 15,
+    "Nama_Surah": "Al-Hijr",
+    "Page_Start": 262,
+    "Page_End": 267,
+    "Total_Page": 6
+  },
+  {
+    "No_Surah": 16,
+    "Nama_Surah": "An-Nahl",
+    "Page_Start": 267,
+    "Page_End": 281,
+    "Total_Page": 15
+  },
+  {
+    "No_Surah": 17,
+    "Nama_Surah": "Al-Isra",
+    "Page_Start": 282,
+    "Page_End": 293,
+    "Total_Page": 12
+  },
+  {
+    "No_Surah": 18,
+    "Nama_Surah": "Al-Kahf",
+    "Page_Start": 293,
+    "Page_End": 304,
+    "Total_Page": 12
+  },
+  {
+    "No_Surah": 19,
+    "Nama_Surah": "Maryam",
+    "Page_Start": 305,
+    "Page_End": 312,
+    "Total_Page": 8
+  },
+  {
+    "No_Surah": 20,
+    "Nama_Surah": "Ta-Ha",
+    "Page_Start": 312,
+    "Page_End": 321,
+    "Total_Page": 10
+  }
+  ,
+  {
+    "No_Surah": 21,
+    "Nama_Surah": "Al-Anbiya",
+    "Page_Start": 322,
+    "Page_End": 331,
+    "Total_Page": 10
+  },
+  {
+    "No_Surah": 22,
+    "Nama_Surah": "Al-Hajj",
+    "Page_Start": 332,
+    "Page_End": 341,
+    "Total_Page": 10
+  },
+  {
+    "No_Surah": 23,
+    "Nama_Surah": "Al-Mu'minun",
+    "Page_Start": 342,
+    "Page_End": 349,
+    "Total_Page": 8
+  },
+  {
+    "No_Surah": 24,
+    "Nama_Surah": "An-Nur",
+    "Page_Start": 350,
+    "Page_End": 359,
+    "Total_Page": 10
+  },
+  {
+    "No_Surah": 25,
+    "Nama_Surah": "Al-Furqan",
+    "Page_Start": 359,
+    "Page_End": 366,
+    "Total_Page": 8
+  },
+  {
+    "No_Surah": 26,
+    "Nama_Surah": "Asy-Syu'ara",
+    "Page_Start": 367,
+    "Page_End": 376,
+    "Total_Page": 10
+  },
+  {
+    "No_Surah": 27,
+    "Nama_Surah": "An-Naml",
+    "Page_Start": 377,
+    "Page_End": 385,
+    "Total_Page": 9
+  },
+  {
+    "No_Surah": 28,
+    "Nama_Surah": "Al-Qashash",
+    "Page_Start": 385,
+    "Page_End": 396,
+    "Total_Page": 12
+  },
+  {
+    "No_Surah": 29,
+    "Nama_Surah": "Al-'Ankabut",
+    "Page_Start": 396,
+    "Page_End": 404,
+    "Total_Page": 9
+  },
+  {
+    "No_Surah": 30,
+    "Nama_Surah": "Ar-Rum",
+    "Page_Start": 404,
+    "Page_End": 410,
+    "Total_Page": 7
+  },
+  {
+    "No_Surah": 31,
+    "Nama_Surah": "Luqman",
+    "Page_Start": 411,
+    "Page_End": 414,
+    "Total_Page": 4
+  },
+  {
+    "No_Surah": 32,
+    "Nama_Surah": "As-Sajdah",
+    "Page_Start": 415,
+    "Page_End": 417,
+    "Total_Page": 3
+  },
+  {
+    "No_Surah": 33,
+    "Nama_Surah": "Al-Ahzab",
+    "Page_Start": 418,
+    "Page_End": 427,
+    "Total_Page": 10
+  },
+  {
+    "No_Surah": 34,
+    "Nama_Surah": "Saba'",
+    "Page_Start": 428,
+    "Page_End": 434,
+    "Total_Page": 7
+  },
+  {
+    "No_Surah": 35,
+    "Nama_Surah": "Fatir",
+    "Page_Start": 434,
+    "Page_End": 440,
+    "Total_Page": 7
+  },
+  {
+    "No_Surah": 36,
+    "Nama_Surah": "Ya-Sin",
+    "Page_Start": 440,
+    "Page_End": 445,
+    "Total_Page": 6
+  },
+  {
+    "No_Surah": 37,
+    "Nama_Surah": "Ash-Shaffat",
+    "Page_Start": 446,
+    "Page_End": 452,
+    "Total_Page": 7
+  },
+  {
+    "No_Surah": 38,
+    "Nama_Surah": "Shad",
+    "Page_Start": 453,
+    "Page_End": 458,
+    "Total_Page": 6
+  },
+  {
+    "No_Surah": 39,
+    "Nama_Surah": "Az-Zumar",
+    "Page_Start": 458,
+    "Page_End": 467,
+    "Total_Page": 10
+  },
+  {
+    "No_Surah": 40,
+    "Nama_Surah": "Ghafir",
+    "Page_Start": 467,
+    "Page_End": 476,
+    "Total_Page": 10
+  }
+  ,
+  {
+    "No_Surah": 41,
+    "Nama_Surah": "Fussilat",
+    "Page_Start": 477,
+    "Page_End": 482,
+    "Total_Page": 6
+  },
+  {
+    "No_Surah": 42,
+    "Nama_Surah": "Asy-Syura",
+    "Page_Start": 483,
+    "Page_End": 489,
+    "Total_Page": 7
+  },
+  {
+    "No_Surah": 43,
+    "Nama_Surah": "Az-Zukhruf",
+    "Page_Start": 489,
+    "Page_End": 496,
+    "Total_Page": 8
+  },
+  {
+    "No_Surah": 44,
+    "Nama_Surah": "Ad-Dukhan",
+    "Page_Start": 496,
+    "Page_End": 499,
+    "Total_Page": 4
+  },
+  {
+    "No_Surah": 45,
+    "Nama_Surah": "Al-Jasiyah",
+    "Page_Start": 499,
+    "Page_End": 502,
+    "Total_Page": 4
+  },
+  {
+    "No_Surah": 46,
+    "Nama_Surah": "Al-Ahqaf",
+    "Page_Start": 502,
+    "Page_End": 506,
+    "Total_Page": 5
+  },
+  {
+    "No_Surah": 47,
+    "Nama_Surah": "Muhammad",
+    "Page_Start": 507,
+    "Page_End": 510,
+    "Total_Page": 4
+  },
+  {
+    "No_Surah": 48,
+    "Nama_Surah": "Al-Fath",
+    "Page_Start": 511,
+    "Page_End": 515,
+    "Total_Page": 5
+  },
+  {
+    "No_Surah": 49,
+    "Nama_Surah": "Al-Hujurat",
+    "Page_Start": 515,
+    "Page_End": 517,
+    "Total_Page": 3
+  },
+  {
+    "No_Surah": 50,
+    "Nama_Surah": "Qaf",
+    "Page_Start": 518,
+    "Page_End": 520,
+    "Total_Page": 3
+  },
+  {
+    "No_Surah": 51,
+    "Nama_Surah": "Az-Zariyat",
+    "Page_Start": 520,
+    "Page_End": 523,
+    "Total_Page": 4
+  },
+  {
+    "No_Surah": 52,
+    "Nama_Surah": "At-Tur",
+    "Page_Start": 523,
+    "Page_End": 525,
+    "Total_Page": 3
+  },
+  {
+    "No_Surah": 53,
+    "Nama_Surah": "An-Najm",
+    "Page_Start": 526,
+    "Page_End": 528,
+    "Total_Page": 3
+  },
+  {
+    "No_Surah": 54,
+    "Nama_Surah": "Al-Qamar",
+    "Page_Start": 528,
+    "Page_End": 531,
+    "Total_Page": 4
+  },
+  {
+    "No_Surah": 55,
+    "Nama_Surah": "Ar-Rahman",
+    "Page_Start": 531,
+    "Page_End": 534,
+    "Total_Page": 4
+  },
+  {
+    "No_Surah": 56,
+    "Nama_Surah": "Al-Waqi'ah",
+    "Page_Start": 534,
+    "Page_End": 537,
+    "Total_Page": 4
+  },
+  {
+    "No_Surah": 57,
+    "Nama_Surah": "Al-Hadid",
+    "Page_Start": 537,
+    "Page_End": 541,
+    "Total_Page": 5
+  },
+  {
+    "No_Surah": 58,
+    "Nama_Surah": "Al-Mujadilah",
+    "Page_Start": 542,
+    "Page_End": 545,
+    "Total_Page": 4
+  },
+  {
+    "No_Surah": 59,
+    "Nama_Surah": "Al-Hasyr",
+    "Page_Start": 545,
+    "Page_End": 548,
+    "Total_Page": 4
+  },
+  {
+    "No_Surah": 60,
+    "Nama_Surah": "Al-Mumtahanah",
+    "Page_Start": 549,
+    "Page_End": 551,
+    "Total_Page": 3
+  },
+  {
+    "No_Surah": 61,
+    "Nama_Surah": "Ash-Shaff",
+    "Page_Start": 551,
+    "Page_End": 553,
+    "Total_Page": 3
+  },
+  {
+    "No_Surah": 62,
+    "Nama_Surah": "Al-Jumu'ah",
+    "Page_Start": 553,
+    "Page_End": 554,
+    "Total_Page": 2
+  },
+  {
+    "No_Surah": 63,
+    "Nama_Surah": "Al-Munafiqun",
+    "Page_Start": 554,
+    "Page_End": 555,
+    "Total_Page": 2
+  },
+  {
+    "No_Surah": 64,
+    "Nama_Surah": "At-Taghabun",
+    "Page_Start": 556,
+    "Page_End": 557,
+    "Total_Page": 2
+  },
+  {
+    "No_Surah": 65,
+    "Nama_Surah": "At-Talaq",
+    "Page_Start": 558,
+    "Page_End": 559,
+    "Total_Page": 2
+  },
+  {
+    "No_Surah": 66,
+    "Nama_Surah": "At-Tahrim",
+    "Page_Start": 560,
+    "Page_End": 561,
+    "Total_Page": 2
+  },
+  {
+    "No_Surah": 67,
+    "Nama_Surah": "Al-Mulk",
+    "Page_Start": 562,
+    "Page_End": 564,
+    "Total_Page": 3
+  },
+  {
+    "No_Surah": 68,
+    "Nama_Surah": "Al-Qalam",
+    "Page_Start": 564,
+    "Page_End": 566,
+    "Total_Page": 3
+  },
+  {
+    "No_Surah": 69,
+    "Nama_Surah": "Al-Haqqah",
+    "Page_Start": 566,
+    "Page_End": 568,
+    "Total_Page": 3
+  },
+  {
+    "No_Surah": 70,
+    "Nama_Surah": "Al-Ma'arij",
+    "Page_Start": 568,
+    "Page_End": 570,
+    "Total_Page": 3
+  },
+  {
+    "No_Surah": 71,
+    "Nama_Surah": "Nuh",
+    "Page_Start": 570,
+    "Page_End": 571,
+    "Total_Page": 2
+  },
+  {
+    "No_Surah": 72,
+    "Nama_Surah": "Al-Jinn",
+    "Page_Start": 572,
+    "Page_End": 574,
+    "Total_Page": 3
+  },
+  {
+    "No_Surah": 73,
+    "Nama_Surah": "Al-Muzzammil",
+    "Page_Start": 574,
+    "Page_End": 575,
+    "Total_Page": 2
+  },
+  {
+    "No_Surah": 74,
+    "Nama_Surah": "Al-Muddassir",
+    "Page_Start": 575,
+    "Page_End": 577,
+    "Total_Page": 3
+  },
+  {
+    "No_Surah": 75,
+    "Nama_Surah": "Al-Qiyamah",
+    "Page_Start": 577,
+    "Page_End": 578,
+    "Total_Page": 2
+  },
+  {
+    "No_Surah": 76,
+    "Nama_Surah": "Al-Insan",
+    "Page_Start": 578,
+    "Page_End": 580,
+    "Total_Page": 3
+  },
+  {
+    "No_Surah": 77,
+    "Nama_Surah": "Al-Mursalat",
+    "Page_Start": 580,
+    "Page_End": 581,
+    "Total_Page": 2
+  },
+  {
+    "No_Surah": 78,
+    "Nama_Surah": "An-Naba",
+    "Page_Start": 582,
+    "Page_End": 583,
+    "Total_Page": 2
+  },
+  {
+    "No_Surah": 79,
+    "Nama_Surah": "An-Nazi'at",
+    "Page_Start": 583,
+    "Page_End": 584,
+    "Total_Page": 2
+  },
+  {
+    "No_Surah": 80,
+    "Nama_Surah": "'Abasa",
+    "Page_Start": 585,
+    "Page_End": 585,
+    "Total_Page": 1
+  }
+  ,
+  {
+    "No_Surah": 81,
+    "Nama_Surah": "At-Takwir",
+    "Page_Start": 586,
+    "Page_End": 586,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 82,
+    "Nama_Surah": "Al-Infitar",
+    "Page_Start": 587,
+    "Page_End": 587,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 83,
+    "Nama_Surah": "Al-Mutaffifin",
+    "Page_Start": 587,
+    "Page_End": 589,
+    "Total_Page": 3
+  },
+  {
+    "No_Surah": 84,
+    "Nama_Surah": "Al-Insyiqaq",
+    "Page_Start": 589,
+    "Page_End": 590,
+    "Total_Page": 2
+  },
+  {
+    "No_Surah": 85,
+    "Nama_Surah": "Al-Buruj",
+    "Page_Start": 590,
+    "Page_End": 590,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 86,
+    "Nama_Surah": "At-Tariq",
+    "Page_Start": 591,
+    "Page_End": 591,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 87,
+    "Nama_Surah": "Al-A'la",
+    "Page_Start": 591,
+    "Page_End": 592,
+    "Total_Page": 2
+  },
+  {
+    "No_Surah": 88,
+    "Nama_Surah": "Al-Ghasyiyah",
+    "Page_Start": 592,
+    "Page_End": 593,
+    "Total_Page": 2
+  },
+  {
+    "No_Surah": 89,
+    "Nama_Surah": "Al-Fajr",
+    "Page_Start": 593,
+    "Page_End": 594,
+    "Total_Page": 2
+  },
+  {
+    "No_Surah": 90,
+    "Nama_Surah": "Al-Balad",
+    "Page_Start": 594,
+    "Page_End": 595,
+    "Total_Page": 2
+  },
+  {
+    "No_Surah": 91,
+    "Nama_Surah": "Asy-Syams",
+    "Page_Start": 595,
+    "Page_End": 595,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 92,
+    "Nama_Surah": "Al-Lail",
+    "Page_Start": 596,
+    "Page_End": 596,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 93,
+    "Nama_Surah": "Ad-Duha",
+    "Page_Start": 596,
+    "Page_End": 596,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 94,
+    "Nama_Surah": "Asy-Syarh",
+    "Page_Start": 597,
+    "Page_End": 597,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 95,
+    "Nama_Surah": "At-Tin",
+    "Page_Start": 597,
+    "Page_End": 597,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 96,
+    "Nama_Surah": "Al-'Alaq",
+    "Page_Start": 597,
+    "Page_End": 598,
+    "Total_Page": 2
+  },
+  {
+    "No_Surah": 97,
+    "Nama_Surah": "Al-Qadr",
+    "Page_Start": 598,
+    "Page_End": 598,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 98,
+    "Nama_Surah": "Al-Bayyinah",
+    "Page_Start": 598,
+    "Page_End": 599,
+    "Total_Page": 2
+  },
+  {
+    "No_Surah": 99,
+    "Nama_Surah": "Az-Zalzalah",
+    "Page_Start": 599,
+    "Page_End": 599,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 100,
+    "Nama_Surah": "Al-'Adiyat",
+    "Page_Start": 599,
+    "Page_End": 600,
+    "Total_Page": 2
+  }
+  ,
+  {
+    "No_Surah": 101,
+    "Nama_Surah": "Al-Qari'ah",
+    "Page_Start": 600,
+    "Page_End": 600,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 102,
+    "Nama_Surah": "At-Takasur",
+    "Page_Start": 600,
+    "Page_End": 600,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 103,
+    "Nama_Surah": "Al-'Asr",
+    "Page_Start": 601,
+    "Page_End": 601,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 104,
+    "Nama_Surah": "Al-Humazah",
+    "Page_Start": 601,
+    "Page_End": 601,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 105,
+    "Nama_Surah": "Al-Fil",
+    "Page_Start": 601,
+    "Page_End": 601,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 106,
+    "Nama_Surah": "Quraisy",
+    "Page_Start": 602,
+    "Page_End": 602,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 107,
+    "Nama_Surah": "Al-Ma'un",
+    "Page_Start": 602,
+    "Page_End": 602,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 108,
+    "Nama_Surah": "Al-Kausar",
+    "Page_Start": 602,
+    "Page_End": 602,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 109,
+    "Nama_Surah": "Al-Kafirun",
+    "Page_Start": 603,
+    "Page_End": 603,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 110,
+    "Nama_Surah": "An-Nasr",
+    "Page_Start": 603,
+    "Page_End": 603,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 111,
+    "Nama_Surah": "Al-Lahab",
+    "Page_Start": 603,
+    "Page_End": 603,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 112,
+    "Nama_Surah": "Al-Ikhlas",
+    "Page_Start": 604,
+    "Page_End": 604,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 113,
+    "Nama_Surah": "Al-Falaq",
+    "Page_Start": 604,
+    "Page_End": 604,
+    "Total_Page": 1
+  },
+  {
+    "No_Surah": 114,
+    "Nama_Surah": "An-Nas",
+    "Page_Start": 604,
+    "Page_End": 604,
+    "Total_Page": 1
+  }
+]

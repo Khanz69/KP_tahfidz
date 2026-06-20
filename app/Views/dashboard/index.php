@@ -2,6 +2,15 @@
 
 <?= $this->section('content') ?>
 
+<?php
+    $top_santri_halaman = $top_santri_halaman ?? [];
+    $recent_hafalan = $recent_hafalan ?? [];
+    $recent_imports = $recent_imports ?? [];
+    $santri_stats = $santri_stats ?? [];
+    $hafalan_stats = $hafalan_stats ?? [];
+    $laporan_stats = $laporan_stats ?? [];
+?>
+
 <!-- Statistics Cards -->
 <div class="row mb-4">
     <div class="col-xl-3 col-md-6 mb-4">
@@ -108,11 +117,43 @@
             <div class="card-header">
                 <h6 class="m-0 font-weight-bold text-primary">
                     <i class="bi bi-graph-up me-2"></i>
-                    Grafik Hafalan 6 Bulan Terakhir
+                    Top 10 Santri Berdasarkan Total Halaman
                 </h6>
             </div>
             <div class="card-body">
-                <canvas id="hafalanChart" height="100"></canvas>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle">
+                        <thead class="table-primary">
+                            <tr>
+                                <th width="5%">#</th>
+                                <th>Nama Santri</th>
+                                <th class="text-end">Total Halaman</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php if (!empty($top_santri_halaman)): ?>
+                                <?php $no = 1; ?>
+                                <?php foreach ($top_santri_halaman as $santri): ?>
+                                    <tr>
+                                        <td><?= $no++ ?></td>
+                                        <td><?= esc($santri['nama_santri']) ?></td>
+                                        <td class="text-end">
+                                            <span class="badge bg-success fs-6">
+                                                <?= $santri['total_halaman'] ?>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            <?php else: ?>
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted">
+                                        Belum ada data
+                                    </td>
+                                </tr>
+                            <?php endif; ?>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
@@ -126,6 +167,58 @@
             </div>
             <div class="card-body">
                 <canvas id="laporanChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Line Chart Distribution Row -->
+<div class="row mb-4">
+    <!-- Line Chart: Distribusi Per Juz -->
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">
+                    <i class="bi bi-graph-up me-2"></i>
+                    Tren Setoran Per Juz
+                </h6>
+            </div>
+            <div class="card-body">
+                <canvas id="juzLineChart" height="220"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Line Chart: Distribusi Per Rentang Halaman -->
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">
+                    <i class="bi bi-graph-up-arrow me-2"></i>
+                    Tren Setoran Per Rentang Halaman
+                </h6>
+            </div>
+            <div class="card-body">
+                <canvas id="halamanLineChart" height="220"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Bar Chart: Distribusi Penghafal -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">
+                    <i class="bi bi-people-fill me-2"></i>
+                    Distribusi Penghafal — Jumlah Santri per Juz
+                </h6>
+            </div>
+            <div class="card-body">
+                <canvas id="penghafalBarChart" height="120"></canvas>
             </div>
         </div>
     </div>
@@ -184,9 +277,9 @@
                                             <small><?= date('d M Y', strtotime($hafalan['tanggal_setor'])) ?></small>
                                         </td>
                                         <td>
-                                            <button type="button" 
-                                                    class="btn btn-sm btn-outline-info" 
-                                                    data-bs-toggle="modal" 
+                                            <button type="button"
+                                                    class="btn btn-sm btn-outline-info"
+                                                    data-bs-toggle="modal"
                                                     data-bs-target="#modalDetailHafalan<?= $hafalan['hafalan_id'] ?>"
                                                     title="Detail">
                                                 <i class="bi bi-eye"></i>
@@ -260,14 +353,10 @@
                 </div>
                 <div class="modal-body">
                     <div class="row">
-                        <!-- Informasi Santri -->
                         <div class="col-md-6">
                             <div class="card border-0 bg-light">
                                 <div class="card-header bg-primary text-white">
-                                    <h6 class="mb-0">
-                                        <i class="bi bi-person me-2"></i>
-                                        Informasi Santri
-                                    </h6>
+                                    <h6 class="mb-0"><i class="bi bi-person me-2"></i>Informasi Santri</h6>
                                 </div>
                                 <div class="card-body">
                                     <table class="table table-borderless table-sm">
@@ -287,15 +376,10 @@
                                 </div>
                             </div>
                         </div>
-
-                        <!-- Informasi Hafalan -->
                         <div class="col-md-6">
                             <div class="card border-0 bg-light">
                                 <div class="card-header bg-success text-white">
-                                    <h6 class="mb-0">
-                                        <i class="bi bi-book me-2"></i>
-                                        Informasi Hafalan
-                                    </h6>
+                                    <h6 class="mb-0"><i class="bi bi-book me-2"></i>Informasi Hafalan</h6>
                                 </div>
                                 <div class="card-body">
                                     <table class="table table-borderless table-sm">
@@ -322,40 +406,27 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- Status dan Tanggal -->
                     <div class="row mt-3">
                         <div class="col-md-6">
                             <div class="card border-0 bg-light">
                                 <div class="card-header bg-warning text-dark">
-                                    <h6 class="mb-0">
-                                        <i class="bi bi-check-circle me-2"></i>
-                                        Status Hafalan
-                                    </h6>
+                                    <h6 class="mb-0"><i class="bi bi-check-circle me-2"></i>Status Hafalan</h6>
                                 </div>
                                 <div class="card-body text-center">
                                     <?php if ($hafalan['status'] == 'lulus'): ?>
-                                        <div class="h3 text-success mb-2">
-                                            <i class="bi bi-check-circle-fill"></i>
-                                        </div>
+                                        <div class="h3 text-success mb-2"><i class="bi bi-check-circle-fill"></i></div>
                                         <span class="badge bg-success fs-6">LULUS</span>
                                     <?php else: ?>
-                                        <div class="h3 text-warning mb-2">
-                                            <i class="bi bi-x-circle-fill"></i>
-                                        </div>
+                                        <div class="h3 text-warning mb-2"><i class="bi bi-x-circle-fill"></i></div>
                                         <span class="badge bg-warning fs-6">TIDAK LULUS</span>
                                     <?php endif; ?>
                                 </div>
                             </div>
                         </div>
-
                         <div class="col-md-6">
                             <div class="card border-0 bg-light">
                                 <div class="card-header bg-info text-white">
-                                    <h6 class="mb-0">
-                                        <i class="bi bi-calendar me-2"></i>
-                                        Informasi Waktu
-                                    </h6>
+                                    <h6 class="mb-0"><i class="bi bi-calendar me-2"></i>Informasi Waktu</h6>
                                 </div>
                                 <div class="card-body">
                                     <table class="table table-borderless table-sm">
@@ -376,17 +447,12 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- Keterangan -->
                     <?php if ($hafalan['keterangan']): ?>
                     <div class="row mt-3">
                         <div class="col-12">
                             <div class="card border-0 bg-light">
                                 <div class="card-header bg-secondary text-white">
-                                    <h6 class="mb-0">
-                                        <i class="bi bi-chat-text me-2"></i>
-                                        Keterangan
-                                    </h6>
+                                    <h6 class="mb-0"><i class="bi bi-chat-text me-2"></i>Keterangan</h6>
                                 </div>
                                 <div class="card-body">
                                     <p class="mb-0"><?= esc($hafalan['keterangan']) ?></p>
@@ -398,12 +464,10 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                        <i class="bi bi-x-circle me-1"></i>
-                        Tutup
+                        <i class="bi bi-x-circle me-1"></i>Tutup
                     </button>
                     <a href="<?= base_url('/hafalan?edit_id=' . $hafalan['hafalan_id']) ?>" class="btn btn-warning">
-                        <i class="bi bi-pencil me-1"></i>
-                        Edit
+                        <i class="bi bi-pencil me-1"></i>Edit
                     </a>
                 </div>
             </div>
@@ -416,68 +480,257 @@
 
 <?= $this->section('scripts') ?>
 <script>
-// Hafalan Chart
-const hafalanCtx = document.getElementById('hafalanChart').getContext('2d');
-const hafalanChart = new Chart(hafalanCtx, {
-    type: 'line',
-    data: {
-        labels: <?= json_encode(array_column($chart_data, 'bulan')) ?>,
-        datasets: [{
-            label: 'Hafalan Lulus',
-            data: <?= json_encode(array_column($chart_data, 'hafalan_lulus')) ?>,
-            borderColor: 'rgb(75, 192, 192)',
-            backgroundColor: 'rgba(75, 192, 192, 0.2)',
-            tension: 0.1
-        }, {
-            label: 'Hafalan Tidak Lulus',
-            data: <?= json_encode(array_column($chart_data, 'hafalan_tidak_lulus')) ?>,
-            borderColor: 'rgb(255, 99, 132)',
-            backgroundColor: 'rgba(255, 99, 132, 0.2)',
-            tension: 0.1
-        }]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-            y: {
-                beginAtZero: true
-            }
-        }
-    }
-});
+// ============================================================
+// DATA DARI CONTROLLER
+// Catatan: "Top 10 Surah" dan "Distribusi Penghafal" masih fallback
+// ke data dummy karena Controller-nya belum dibuat.
+// ============================================================
 
-// Laporan Chart
-const laporanCtx = document.getElementById('laporanChart').getContext('2d');
-const laporanChart = new Chart(laporanCtx, {
+// Distribusi Per Juz
+// Controller: Dashboard::getDistribusiJuz() — COUNT(*) GROUP BY juz
+const distribusiJuzData = <?= json_encode($distribusi_juz ?? []) ?>;
+
+// Distribusi Per Rentang Halaman (11 bucket)
+// Controller: Dashboard::getDistribusiHalaman() — dihitung manual per rentang dari tabel hafalan
+const distribusiHalamanData = <?= json_encode($distribusi_halaman ?? []) ?>;
+
+// Top 10 Surah
+// Controller: SELECT surat, COUNT(*) as total FROM hafalan GROUP BY surat ORDER BY total DESC LIMIT 10
+const topSurahData = <?= json_encode(!empty($top_surah) ? $top_surah : [
+    ['surat' => 'Al-Baqarah',  'total' => 97],
+    ['surat' => 'Ali Imran',   'total' => 85],
+    ['surat' => "An-Nisa'",    'total' => 78],
+    ['surat' => 'Al-Kahfi',    'total' => 72],
+    ['surat' => 'Yasin',       'total' => 68],
+    ['surat' => 'Ar-Rahman',   'total' => 64],
+    ['surat' => 'Al-Mulk',     'total' => 59],
+    ['surat' => 'Al-Waqiah',   'total' => 54],
+    ['surat' => 'Al-Fatihah',  'total' => 51],
+    ['surat' => 'Al-Ikhlas',   'total' => 47],
+]) ?>;
+
+// Distribusi Penghafal Per Juz
+// Controller: Dashboard::getDistribusiPenghafal() — jumlah santri per Juz berdasarkan progres terakhirnya
+const distribusiPenghafalData = <?= json_encode(!empty($distribusi_penghafal) ? $distribusi_penghafal : array_map(fn($i) => ['juz' => $i, 'total_santri' => rand(2, 15)], range(1, 30))) ?>;
+
+// ============================================================
+// Shared defaults
+// ============================================================
+const gridColor   = 'rgba(0,0,0,0.06)';
+const pointRadius = 4;
+const tension     = 0.35;
+
+// ============================================================
+// CHART 1 — Donut: Lulus vs Tidak Lulus
+// ============================================================
+new Chart(document.getElementById('laporanChart').getContext('2d'), {
     type: 'doughnut',
     data: {
-        labels: ['Mingguan', 'Bulanan', 'Semesteran'],
+        labels: ['Lulus', 'Tidak Lulus'],
         datasets: [{
             data: [
-                <?= $laporan_stats['laporan_mingguan'] ?? 0 ?>,
-                <?= $laporan_stats['laporan_bulanan'] ?? 0 ?>,
-                <?= $laporan_stats['laporan_semesteran'] ?? 0 ?>
+                <?= $hafalan_stats['hafalan_lulus'] ?? 0 ?>,
+                <?= $hafalan_stats['hafalan_tidak_lulus'] ?? 0 ?>
             ],
-            backgroundColor: [
-                'rgba(54, 162, 235, 0.8)',
-                'rgba(255, 206, 86, 0.8)',
-                'rgba(255, 99, 132, 0.8)'
-            ],
-            borderColor: [
-                'rgba(54, 162, 235, 1)',
-                'rgba(255, 206, 86, 1)',
-                'rgba(255, 99, 132, 1)'
-            ],
+            backgroundColor: ['rgba(40,167,69,0.8)', 'rgba(255,193,7,0.8)'],
+            borderColor:     ['rgba(40,167,69,1)',   'rgba(255,193,7,1)'],
             borderWidth: 2
         }]
     },
     options: {
         responsive: true,
         maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' } }
+    }
+});
+
+// ============================================================
+// CHART 2 — Line: Tren Setoran Per Juz
+// ============================================================
+const juzLabels = distribusiJuzData.map(d => 'Juz ' + d.juz);
+const juzValues = distribusiJuzData.map(d => d.total);
+
+new Chart(document.getElementById('juzLineChart').getContext('2d'), {
+    type: 'line',
+    data: {
+        labels: juzLabels,
+        datasets: [{
+            label: 'Jumlah Setoran',
+            data: juzValues,
+            borderColor: 'rgba(50,102,173,1)',
+            backgroundColor: 'rgba(50,102,173,0.12)',
+            borderWidth: 2.5,
+            pointRadius: pointRadius,
+            pointBackgroundColor: 'rgba(50,102,173,1)',
+            pointHoverRadius: 6,
+            tension: tension,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
         plugins: {
-            legend: {
-                position: 'bottom'
+            legend: { display: false },
+            tooltip: {
+                callbacks: { label: ctx => ' ' + ctx.parsed.y + ' setoran' }
+            }
+        },
+        scales: {
+            x: {
+                ticks: {
+                    font: { size: 10 },
+                    maxRotation: 60,
+                    autoSkip: true,
+                    maxTicksLimit: 10
+                },
+                grid: { color: gridColor }
+            },
+            y: {
+                beginAtZero: true,
+                ticks: { font: { size: 11 } },
+                grid: { color: gridColor }
+            }
+        }
+    }
+});
+
+// ============================================================
+// CHART 3 — Line: Tren Setoran Per Rentang Halaman
+// ============================================================
+const halamanLabels = [
+    '1–50','51–100','101–150','151–200','201–250',
+    '251–300','301–350','351–400','401–450','451–500','501–604'
+];
+
+new Chart(document.getElementById('halamanLineChart').getContext('2d'), {
+    type: 'line',
+    data: {
+        labels: halamanLabels,
+        datasets: [{
+            label: 'Jumlah Setoran',
+            data: distribusiHalamanData,
+            borderColor: 'rgba(29,158,117,1)',
+            backgroundColor: 'rgba(29,158,117,0.12)',
+            borderWidth: 2.5,
+            pointRadius: pointRadius,
+            pointBackgroundColor: 'rgba(29,158,117,1)',
+            pointHoverRadius: 6,
+            tension: tension,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false },
+            tooltip: {
+                callbacks: { label: ctx => ' ' + ctx.parsed.y + ' setoran' }
+            }
+        },
+        scales: {
+            x: {
+                ticks: { font: { size: 10 }, maxRotation: 45 },
+                grid: { color: gridColor }
+            },
+            y: {
+                beginAtZero: true,
+                ticks: { font: { size: 11 } },
+                grid: { color: gridColor }
+            }
+        }
+    }
+});
+
+// ============================================================
+// CHART 4 — Line: Distribusi Top 10 Surah
+// ============================================================
+const surahLabels = topSurahData.map(d => d.surat);
+const surahValues = topSurahData.map(d => d.total);
+
+new Chart(document.getElementById('surahLineChart').getContext('2d'), {
+    type: 'line',
+    data: {
+        labels: surahLabels,
+        datasets: [{
+            label: 'Jumlah Setoran',
+            data: surahValues,
+            borderColor: 'rgba(186,117,23,1)',
+            backgroundColor: 'rgba(186,117,23,0.12)',
+            borderWidth: 2.5,
+            pointRadius: pointRadius + 1,
+            pointBackgroundColor: 'rgba(186,117,23,1)',
+            pointHoverRadius: 7,
+            tension: tension,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false },
+            tooltip: {
+                callbacks: { label: ctx => ' ' + ctx.parsed.y + ' setoran' }
+            }
+        },
+        scales: {
+            x: {
+                ticks: { font: { size: 12 } },
+                grid: { color: gridColor }
+            },
+            y: {
+                beginAtZero: true,
+                ticks: { font: { size: 11 } },
+                grid: { color: gridColor }
+            }
+        }
+    }
+});
+
+// ============================================================
+// CHART 5 — Bar: Distribusi Penghafal Per Juz
+// ============================================================
+const penghafalLabels = distribusiPenghafalData.map(d => 'Juz ' + d.juz);
+const penghafalValues = distribusiPenghafalData.map(d => d.total_santri);
+
+new Chart(document.getElementById('penghafalBarChart').getContext('2d'), {
+    type: 'bar',
+    data: {
+        labels: penghafalLabels,
+        datasets: [{
+            label: 'Jumlah Santri',
+            data: penghafalValues,
+            backgroundColor: 'rgba(111,66,193,0.7)',
+            borderColor: 'rgba(111,66,193,1)',
+            borderWidth: 1.5,
+            borderRadius: 4
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false },
+            tooltip: {
+                callbacks: { label: ctx => ' ' + ctx.parsed.y + ' santri' }
+            }
+        },
+        scales: {
+            x: {
+                ticks: {
+                    font: { size: 10 },
+                    maxRotation: 60,
+                    autoSkip: true,
+                    maxTicksLimit: 15
+                },
+                grid: { display: false }
+            },
+            y: {
+                beginAtZero: true,
+                ticks: { font: { size: 11 }, precision: 0 },
+                grid: { color: gridColor }
             }
         }
     }

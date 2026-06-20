@@ -175,6 +175,12 @@
                                 Export Data
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= base_url('/penilaian') ?>">
+                                <i class="bi bi-file-earmark-text me-2"></i>
+                                Percobaan
+                            </a>
+                        </li>
                     </ul>
 
                     <?php if (session()->get('userSession')): ?>

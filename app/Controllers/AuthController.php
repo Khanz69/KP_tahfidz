@@ -56,8 +56,8 @@ class AuthController extends BaseController
             }
 
             // (opsional) jika hash perlu diupdate ke versi terbaru
-            if (password_needs_rehash($check->password, PASSWORD_DEFAULT)) {
-                $newHash = password_hash($pass, PASSWORD_DEFAULT);
+            if (password_needs_rehash($check->password, PASSWORD_BCRYPT)) {
+                $newHash = password_hash($pass, PASSWORD_BCRYPT);
                 // user_id or primary key may be user_id
                 $this->auth->updatePassword($check->user_id ?? $check->id ?? null, $newHash);
             }
@@ -99,6 +99,6 @@ class AuthController extends BaseController
 
     public function generatePasswordHash()
     {
-        return password_hash('F4j4R_sadboy', PASSWORD_DEFAULT);
+        return password_hash('F4j4R_sadboy', PASSWORD_BCRYPT);
     }
 }

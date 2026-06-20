@@ -11,13 +11,13 @@ class UserSeeder extends Seeder
         $data = [
             [
                 'username' => 'admin',
-                'password' => password_hash('AdminPass123!', PASSWORD_DEFAULT),
+                'password' => password_hash('AdminPass123!', PASSWORD_BCRYPT),
                 'nama'     => 'Administrator',
                 'role'     => 0, // admin
             ],
             [
                 'username' => 'user',
-                'password' => password_hash('UserPass123!', PASSWORD_DEFAULT),
+                'password' => password_hash('UserPass123!', PASSWORD_BCRYPT),
                 'nama'     => 'Regular User',
                 'role'     => 1, // user
             ],

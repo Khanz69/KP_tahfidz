@@ -55,7 +55,7 @@ class UserModel extends Model
     protected function hashPassword(array $data)
     {
         if (isset($data['data']['password'])) {
-            $data['data']['password'] = password_hash($data['data']['password'], PASSWORD_DEFAULT);
+            $data['data']['password'] = password_hash($data['data']['password'], PASSWORD_BCRYPT);
         }
         return $data;
     }

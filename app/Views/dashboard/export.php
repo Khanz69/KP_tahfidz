@@ -2,6 +2,13 @@
 
 <?= $this->section('content') ?>
 
+<?php
+    $santri_data = $santri_data ?? [];
+    $hafalan_data = $hafalan_data ?? [];
+    $laporan_data = $laporan_data ?? [];
+    $exportBaseUrl = base_url('/dashboard/export/download');
+?>
+
 <div class="row">
     <div class="col-12">
         <div class="card">
@@ -27,12 +34,12 @@
                                     <?= count($santri_data) ?> santri terdaftar
                                 </p>
                                 <div class="btn-group" role="group">
-                                    <button type="button" class="btn btn-outline-primary btn-sm" onclick="exportData('santri', 'csv')">
+                                    <a href="<?= $exportBaseUrl ?>/santri/csv" class="btn btn-outline-primary btn-sm">
                                         <i class="bi bi-file-earmark-spreadsheet me-1"></i>CSV
-                                    </button>
-                                    <button type="button" class="btn btn-outline-primary btn-sm" onclick="exportData('santri', 'excel')">
+                                    </a>
+                                    <a href="<?= $exportBaseUrl ?>/santri/excel" class="btn btn-outline-primary btn-sm">
                                         <i class="bi bi-file-earmark-excel me-1"></i>Excel
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -48,12 +55,12 @@
                                     <?= count($hafalan_data) ?> record hafalan
                                 </p>
                                 <div class="btn-group" role="group">
-                                    <button type="button" class="btn btn-outline-success btn-sm" onclick="exportData('hafalan', 'csv')">
+                                    <a href="<?= $exportBaseUrl ?>/hafalan/csv" class="btn btn-outline-success btn-sm">
                                         <i class="bi bi-file-earmark-spreadsheet me-1"></i>CSV
-                                    </button>
-                                    <button type="button" class="btn btn-outline-success btn-sm" onclick="exportData('hafalan', 'excel')">
+                                    </a>
+                                    <a href="<?= $exportBaseUrl ?>/hafalan/excel" class="btn btn-outline-success btn-sm">
                                         <i class="bi bi-file-earmark-excel me-1"></i>Excel
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -69,12 +76,12 @@
                                     <?= count($laporan_data) ?> laporan tersedia
                                 </p>
                                 <div class="btn-group" role="group">
-                                    <button type="button" class="btn btn-outline-info btn-sm" onclick="exportData('laporan', 'csv')">
+                                    <a href="<?= $exportBaseUrl ?>/laporan/csv" class="btn btn-outline-info btn-sm">
                                         <i class="bi bi-file-earmark-spreadsheet me-1"></i>CSV
-                                    </button>
-                                    <button type="button" class="btn btn-outline-info btn-sm" onclick="exportData('laporan', 'excel')">
+                                    </a>
+                                    <a href="<?= $exportBaseUrl ?>/laporan/excel" class="btn btn-outline-info btn-sm">
                                         <i class="bi bi-file-earmark-excel me-1"></i>Excel
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -92,12 +99,12 @@
                                     Ekspor semua data dalam satu file
                                 </p>
                                 <div class="btn-group" role="group">
-                                    <button type="button" class="btn btn-warning" onclick="exportData('all', 'excel')">
+                                    <a href="<?= $exportBaseUrl ?>/all/excel" class="btn btn-warning">
                                         <i class="bi bi-file-earmark-excel me-2"></i>Export Semua Data (Excel)
-                                    </button>
-                                    <button type="button" class="btn btn-outline-warning" onclick="exportData('all', 'csv')">
+                                    </a>
+                                    <a href="<?= $exportBaseUrl ?>/all/csv" class="btn btn-outline-warning">
                                         <i class="bi bi-file-earmark-spreadsheet me-2"></i>Export Semua Data (CSV)
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -248,111 +255,4 @@
     </div>
 </div>
 
-<?= $this->endSection() ?>
-
-<?= $this->section('scripts') ?>
-<script>
-function exportData(type, format) {
-    // Show loading
-    const button = event.target;
-    const originalText = button.innerHTML;
-    button.innerHTML = '<i class="bi bi-hourglass-split me-1"></i>Loading...';
-    button.disabled = true;
-
-    // Simulate export (in real implementation, this would make an AJAX call)
-    setTimeout(() => {
-        // Create download link
-        const data = {
-            santri: <?= json_encode($santri_data) ?>,
-            hafalan: <?= json_encode($hafalan_data) ?>,
-            laporan: <?= json_encode($laporan_data) ?>
-        };
-
-        let content = '';
-        let filename = '';
-
-        if (type === 'all') {
-            filename = `tahfidz_all_data_${new Date().toISOString().split('T')[0]}.${format}`;
-            content = generateAllDataExport(data, format);
-        } else {
-            filename = `tahfidz_${type}_${new Date().toISOString().split('T')[0]}.${format}`;
-            content = generateSingleDataExport(data[type], format);
-        }
-
-        downloadFile(content, filename, format);
-
-        // Reset button
-        button.innerHTML = originalText;
-        button.disabled = false;
-
-        // Show success message
-        showAlert('success', `Data ${type} berhasil diekspor dalam format ${format.toUpperCase()}`);
-    }, 1000);
-}
-
-function generateSingleDataExport(data, format) {
-    if (format === 'csv') {
-        if (data.length === 0) return '';
-        
-        const headers = Object.keys(data[0]).join(',');
-        const rows = data.map(row => 
-            Object.values(row).map(value => 
-                typeof value === 'string' && value.includes(',') ? `"${value}"` : value
-            ).join(',')
-        );
-        
-        return [headers, ...rows].join('\n');
-    } else {
-        // For Excel, we'll create a simple CSV that can be opened in Excel
-        return generateSingleDataExport(data, 'csv');
-    }
-}
-
-function generateAllDataExport(data, format) {
-    if (format === 'csv') {
-        let content = '=== DATA SANTRI ===\n';
-        content += generateSingleDataExport(data.santri, 'csv');
-        content += '\n\n=== DATA HAFALAN ===\n';
-        content += generateSingleDataExport(data.hafalan, 'csv');
-        content += '\n\n=== DATA LAPORAN ===\n';
-        content += generateSingleDataExport(data.laporan, 'csv');
-        return content;
-    } else {
-        return generateAllDataExport(data, 'csv');
-    }
-}
-
-function downloadFile(content, filename, format) {
-    const blob = new Blob([content], { 
-        type: format === 'csv' ? 'text/csv' : 'application/vnd.ms-excel' 
-    });
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    window.URL.revokeObjectURL(url);
-}
-
-function showAlert(type, message) {
-    const alertDiv = document.createElement('div');
-    alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
-    alertDiv.innerHTML = `
-        <i class="bi bi-${type === 'success' ? 'check-circle' : 'exclamation-triangle'} me-2"></i>
-        ${message}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    `;
-    
-    const container = document.querySelector('.main-content');
-    container.insertBefore(alertDiv, container.firstChild);
-    
-    // Auto-hide after 5 seconds
-    setTimeout(() => {
-        const bsAlert = new bootstrap.Alert(alertDiv);
-        bsAlert.close();
-    }, 5000);
-}
-</script>
 <?= $this->endSection() ?>

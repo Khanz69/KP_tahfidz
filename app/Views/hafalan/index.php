@@ -3,6 +3,9 @@
 <?= $this->section('content') ?>
 
 <?php
+    $hafalan = $hafalan ?? [];
+    $santri = $santri ?? [];
+    $filters = $filters ?? [];
     $openEditId = $openEditId ?? null;
     $prefillSantriId = $prefillSantriId ?? null;
     $errorBag = session('errors') ?? [];

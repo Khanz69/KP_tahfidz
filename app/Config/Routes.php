@@ -17,6 +17,7 @@ $routes->group('', ['filter' => 'auth'], function($routes) {
     // Dashboard Routes
     $routes->get('/dashboard', 'Dashboard::index');
     $routes->get('/dashboard/export', 'Dashboard::export');
+    $routes->get('/dashboard/export/download/(:alpha)/(:alpha)', 'Dashboard::exportDownload/$1/$2');
 
 $routes->group('santri', function($routes) {
     $routes->get('/', 'Santri::index');
@@ -56,3 +57,7 @@ $routes->group('laporan', function($routes) {
 $routes->get('/home', 'Home::index');
 
 });
+
+$routes->get('/penilaian', 'PenilaianController::index');
+$routes->get('/penilaian/hafalan/(:num)', 'PenilaianController::getHafalanBySantri/$1');
+$routes->post('/nilai/simpan', 'PenilaianController::simpan');

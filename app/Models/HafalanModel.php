@@ -22,13 +22,8 @@ class HafalanModel extends Model
         'keterangan'
     ];
 
-    // Dates
-    protected $useTimestamps = true;
-    protected $dateFormat = 'datetime';
-    protected $createdField = 'created_at';
-    protected $updatedField = 'updated_at';
-    protected $deletedField = 'deleted_at';
 
+ 
     // Validation
     protected $validationRules = [
         'santri_id' => 'required|numeric',
