@@ -17,6 +17,7 @@ class HafalanModel extends Model
         'juz',
         'halaman',
         'surat',
+        'ayat',
         'tanggal_setor',
         'status',
         'keterangan'
@@ -30,6 +31,7 @@ class HafalanModel extends Model
         'juz' => 'required|numeric|greater_than[0]|less_than[31]',
         'halaman' => 'permit_empty|numeric|greater_than[0]',
         'surat' => 'permit_empty|max_length[100]',
+        'ayat' => 'permit_empty|numeric|greater_than[0]',
         'tanggal_setor' => 'required|valid_date',
         'status' => 'required|in_list[lulus,tidak_lulus]',
         'keterangan' => 'permit_empty'

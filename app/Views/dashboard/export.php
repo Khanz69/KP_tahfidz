@@ -45,12 +45,12 @@
                         </div>
                     </div>
 
-                    <!-- Data Hafalan -->
+                    <!-- Laporan Mingguan -->
                     <div class="col-lg-4 mb-4">
                         <div class="card h-100">
                             <div class="card-body text-center">
                                 <i class="bi bi-book-half text-success fs-1 mb-3"></i>
-                                <h5 class="card-title">Data Hafalan</h5>
+                                <h5 class="card-title">Laporan Mingguan</h5>
                                 <p class="card-text text-muted">
                                     <?= count($hafalan_data) ?> record hafalan
                                 </p>
@@ -71,7 +71,7 @@
                         <div class="card h-100">
                             <div class="card-body text-center">
                                 <i class="bi bi-file-earmark-text text-info fs-1 mb-3"></i>
-                                <h5 class="card-title">Data Laporan</h5>
+                                <h5 class="card-title">Laporan Bulanan</h5>
                                 <p class="card-text text-muted">
                                     <?= count($laporan_data) ?> laporan tersedia
                                 </p>
@@ -130,12 +130,12 @@
                                     </li>
                                     <li class="nav-item" role="presentation">
                                         <button class="nav-link" id="hafalan-tab" data-bs-toggle="tab" data-bs-target="#hafalan-preview" type="button" role="tab">
-                                            Data Hafalan
+                                            Laporan Mingguan
                                         </button>
                                     </li>
                                     <li class="nav-item" role="presentation">
                                         <button class="nav-link" id="laporan-tab" data-bs-toggle="tab" data-bs-target="#laporan-preview" type="button" role="tab">
-                                            Data Laporan
+                                            Laporan Bulanan
                                         </button>
                                     </li>
                                 </ul>

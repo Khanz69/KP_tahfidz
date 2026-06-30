@@ -13,7 +13,7 @@ class LaporanModel extends Model
     protected $useSoftDeletes = false;
     protected $protectFields = true;
     protected $allowedFields = [
-        'hafalan_id',
+        'santri_id',
         'jenis_laporan',
         'tanggal_laporan'
     ];
@@ -27,7 +27,7 @@ class LaporanModel extends Model
 
     // Validation
     protected $validationRules = [
-        'hafalan_id' => 'required|numeric',
+        'santri_id' => 'required|numeric',
         'jenis_laporan' => 'required|in_list[mingguan,bulanan,semesteran]',
         'tanggal_laporan' => 'required|valid_date'
     ];
@@ -47,14 +47,15 @@ class LaporanModel extends Model
     protected $afterDelete = [];
 
     /**
-     * Get laporan with hafalan and santri information
+     * Get laporan with santri and hafalan information
      */
     public function getLaporanWithDetails()
     {
         $builder = $this->db->table('laporan l');
-        $builder->select('l.*, h.juz, h.halaman, h.surat, h.tanggal_setor, h.status, s.nama_santri, s.kamar, s.kelas');
-        $builder->join('hafalan h', 'l.hafalan_id = h.hafalan_id');
-        $builder->join('santri s', 'h.santri_id = s.santri_id');
+        $builder->select('l.*, s.nama_santri, s.kamar, s.kelas, h.juz, h.halaman, h.surat, h.ayat, h.tanggal_setor, h.status');
+        $builder->join('santri s', 'l.santri_id = s.santri_id');
+        $builder->join('hafalan h', 's.santri_id = h.santri_id');
+        $builder->orderBy('l.santri_id', 'ASC');
         $builder->orderBy('l.tanggal_laporan', 'DESC');
         
         return $builder->get()->getResultArray();
@@ -66,10 +67,11 @@ class LaporanModel extends Model
     public function getLaporanByJenis($jenis_laporan)
     {
         $builder = $this->db->table('laporan l');
-        $builder->select('l.*, h.juz, h.halaman, h.surat, h.tanggal_setor, h.status, s.nama_santri, s.kamar, s.kelas');
-        $builder->join('hafalan h', 'l.hafalan_id = h.hafalan_id');
-        $builder->join('santri s', 'h.santri_id = s.santri_id');
+        $builder->select('l.*, s.nama_santri, s.kamar, s.kelas, h.juz, h.halaman, h.surat, h.ayat, h.tanggal_setor, h.status');
+        $builder->join('santri s', 'l.santri_id = s.santri_id');
+        $builder->join('hafalan h', 's.santri_id = h.santri_id');
         $builder->where('l.jenis_laporan', $jenis_laporan);
+        $builder->orderBy('l.santri_id', 'ASC');
         $builder->orderBy('l.tanggal_laporan', 'DESC');
         
         return $builder->get()->getResultArray();

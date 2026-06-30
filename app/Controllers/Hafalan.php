@@ -44,6 +44,7 @@ class Hafalan extends BaseController
             'juz' => 'required|numeric|greater_than[0]|less_than[31]',
             'halaman' => 'permit_empty|numeric|greater_than[0]',
             'surat' => 'permit_empty|max_length[100]',
+            'ayat' => 'permit_empty|numeric|greater_than[0]',
             'tanggal_setor' => 'required|valid_date',
             'status' => 'required|in_list[lulus,tidak_lulus]',
             'keterangan' => 'permit_empty'
@@ -64,6 +65,7 @@ class Hafalan extends BaseController
             'juz' => $this->request->getPost('juz'),
             'halaman' => $this->request->getPost('halaman'),
             'surat' => $this->request->getPost('surat'),
+            'ayat' => $this->request->getPost('ayat'),
             'tanggal_setor' => $this->request->getPost('tanggal_setor'),
             'status' => $this->request->getPost('status'),
             'keterangan' => $this->request->getPost('keterangan')
@@ -106,6 +108,7 @@ class Hafalan extends BaseController
             'juz' => 'required|numeric|greater_than[0]|less_than[31]',
             'halaman' => 'permit_empty|numeric|greater_than[0]',
             'surat' => 'permit_empty|max_length[100]',
+            'ayat' => 'permit_empty|numeric|greater_than[0]',
             'tanggal_setor' => 'required|valid_date',
             'status' => 'required|in_list[lulus,tidak_lulus]',
             'keterangan' => 'permit_empty'
@@ -120,6 +123,7 @@ class Hafalan extends BaseController
             'juz' => $this->request->getPost('juz'),
             'halaman' => $this->request->getPost('halaman'),
             'surat' => $this->request->getPost('surat'),
+            'ayat' => $this->request->getPost('ayat'),
             'tanggal_setor' => $this->request->getPost('tanggal_setor'),
             'status' => $this->request->getPost('status'),
             'keterangan' => $this->request->getPost('keterangan')
@@ -187,5 +191,29 @@ class Hafalan extends BaseController
         ];
 
         return view('hafalan/index', $data);
+    }
+
+    public function getSurahByJuz()
+    {
+        if (!$this->request->isAJAX()) {
+            return $this->response->setStatusCode(403);
+        }
+
+        $juz = $this->request->getGet('juz');
+
+        if (!$juz || !is_numeric($juz)) {
+            return $this->response->setJSON([
+                'success' => false,
+                'surahs' => []
+            ]);
+        }
+
+        $quranLibrary = new \App\Libraries\QuranLibrary();
+        $surahs = $quranLibrary->getSurahByJuz($juz);
+
+        return $this->response->setJSON([
+            'success' => true,
+            'surahs' => $surahs
+        ]);
     }
 }

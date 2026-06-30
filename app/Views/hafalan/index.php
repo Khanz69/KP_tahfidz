@@ -3,6 +3,7 @@
 <?= $this->section('content') ?>
 
 <?php
+    //view/hafalan/index.php
     $hafalan = $hafalan ?? [];
     $santri = $santri ?? [];
     $filters = $filters ?? [];
@@ -386,6 +387,7 @@
         $selectedJuz = $isEditingCurrent && old('juz') !== null ? old('juz') : $h['juz'];
         $selectedHalaman = $isEditingCurrent && old('halaman') !== null ? old('halaman') : $h['halaman'];
         $selectedSurat = $isEditingCurrent && old('surat') !== null ? old('surat') : $h['surat'];
+        $selectedAyat = $isEditingCurrent && old('ayat') !== null ? old('ayat') : $h['ayat'];
         $selectedTanggalSetor = $isEditingCurrent && old('tanggal_setor') !== null ? old('tanggal_setor') : $h['tanggal_setor'];
         $selectedStatus = $isEditingCurrent && old('status') !== null ? old('status') : $h['status'];
         $selectedKeterangan = $isEditingCurrent && old('keterangan') !== null ? old('keterangan') : $h['keterangan'];
@@ -393,6 +395,7 @@
         $juzInvalid = $isEditingCurrent && isset($errorBag['juz']) ? 'is-invalid' : '';
         $halamanInvalid = $isEditingCurrent && isset($errorBag['halaman']) ? 'is-invalid' : '';
         $suratInvalid = $isEditingCurrent && isset($errorBag['surat']) ? 'is-invalid' : '';
+        $ayatInvalid = $isEditingCurrent && isset($errorBag['ayat']) ? 'is-invalid' : '';
         $tanggalInvalid = $isEditingCurrent && isset($errorBag['tanggal_setor']) ? 'is-invalid' : '';
         $statusInvalid = $isEditingCurrent && isset($errorBag['status']) ? 'is-invalid' : '';
     ?>
@@ -479,12 +482,13 @@
 
                             <div class="col-md-6 mb-3">
                                 <label for="edit_surat_<?= $h['hafalan_id'] ?>" class="form-label">Surat</label>
-                                <input type="text" 
-                                       class="form-control <?= $suratInvalid ?>" 
-                                       id="edit_surat_<?= $h['hafalan_id'] ?>" 
-                                       name="surat" 
-                                       value="<?= esc($selectedSurat) ?>"
-                                       placeholder="Contoh: Al-Baqarah">
+                                <select class="form-select <?= $suratInvalid ?>" 
+                                        id="edit_surat_<?= $h['hafalan_id'] ?>" 
+                                        name="surat"
+                                        data-edit-modal="true"
+                                        data-hafalan-id="<?= $h['hafalan_id'] ?>">
+                                    <option value="">Pilih Surat</option>
+                                </select>
                                 <?php if ($suratInvalid): ?>
                                     <div class="invalid-feedback">
                                         <?= esc($errorBag['surat']) ?>
@@ -494,6 +498,22 @@
                         </div>
 
                         <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="edit_ayat_<?= $h['hafalan_id'] ?>" class="form-label">Ayat</label>
+                                <input type="number" 
+                                       class="form-control <?= $ayatInvalid ?>" 
+                                       id="edit_ayat_<?= $h['hafalan_id'] ?>" 
+                                       name="ayat" 
+                                       value="<?= esc($selectedAyat) ?>"
+                                       placeholder="Contoh: 5"
+                                       min="1">
+                                <?php if ($ayatInvalid): ?>
+                                    <div class="invalid-feedback">
+                                        <?= esc($errorBag['ayat']) ?>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
+
                             <div class="col-md-6 mb-3">
                                 <label for="edit_tanggal_setor_<?= $h['hafalan_id'] ?>" class="form-label">
                                     Tanggal Setor <span class="text-danger">*</span>
@@ -564,6 +584,7 @@
     $createJuzValue = $createHasErrors ? old('juz') : '';
     $createHalamanValue = $createHasErrors ? old('halaman') : '';
     $createSuratValue = $createHasErrors ? old('surat') : '';
+    $createAyatValue = $createHasErrors ? old('ayat') : '';
     $createTanggalValue = $createHasErrors ? old('tanggal_setor') : '';
     $createStatusValue = $createHasErrors ? old('status') : '';
     $createKeteranganValue = $createHasErrors ? old('keterangan') : '';
@@ -571,6 +592,7 @@
     $createJuzInvalid = $createHasErrors && isset($errorBag['juz']) ? 'is-invalid' : '';
     $createHalamanInvalid = $createHasErrors && isset($errorBag['halaman']) ? 'is-invalid' : '';
     $createSuratInvalid = $createHasErrors && isset($errorBag['surat']) ? 'is-invalid' : '';
+    $createAyatInvalid = $createHasErrors && isset($errorBag['ayat']) ? 'is-invalid' : '';
     $createTanggalInvalid = $createHasErrors && isset($errorBag['tanggal_setor']) ? 'is-invalid' : '';
     $createStatusInvalid = $createHasErrors && isset($errorBag['status']) ? 'is-invalid' : '';
 ?>
@@ -648,12 +670,11 @@
 
                         <div class="col-md-6 mb-3">
                             <label for="surat" class="form-label">Surat</label>
-                            <input type="text" 
-                                   class="form-control <?= $createSuratInvalid ?>" 
-                                   id="surat" 
-                                   name="surat" 
-                                   value="<?= esc($createSuratValue) ?>"
-                                   placeholder="Contoh: Al-Baqarah">
+                            <select class="form-select <?= $createSuratInvalid ?>" 
+                                    id="surat" 
+                                    name="surat">
+                                <option value="">Pilih Surat</option>
+                            </select>
                             <?php if ($createSuratInvalid): ?>
                                 <div class="invalid-feedback">
                                     <?= esc($errorBag['surat']) ?>
@@ -663,6 +684,22 @@
                     </div>
 
                     <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="ayat" class="form-label">Ayat</label>
+                            <input type="number" 
+                                   class="form-control <?= $createAyatInvalid ?>" 
+                                   id="ayat" 
+                                   name="ayat" 
+                                   value="<?= esc($createAyatValue) ?>"
+                                   placeholder="Contoh: 5"
+                                   min="1">
+                            <?php if ($createAyatInvalid): ?>
+                                <div class="invalid-feedback">
+                                    <?= esc($errorBag['ayat']) ?>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+
                         <div class="col-md-6 mb-3">
                             <label for="tanggal_setor" class="form-label">
                                 Tanggal Setor <span class="text-danger">*</span>
@@ -727,6 +764,39 @@
 
 <?= $this->section('scripts') ?>
 <script>
+// Function to load surahs based on juz
+function loadSurahs(juzValue, targetSelector, selectedValue = null) {
+    if (!juzValue) {
+        $(targetSelector).html('<option value="">Pilih Surat</option>');
+        return;
+    }
+
+    $.ajax({
+        url: '<?= base_url("/hafalan/get-surah-by-juz") ?>',
+        type: 'GET',
+        data: { juz: juzValue },
+        dataType: 'json',
+        success: function(response) {
+            if (response.success && response.surahs.length > 0) {
+                let options = '<option value="">Pilih Surat</option>';
+                response.surahs.forEach(function(surah) {
+                    const selected = selectedValue && selectedValue === surah['Nama_Surah'] ? 'selected' : '';
+                    options += `<option value="${surah['Nama_Surah']}" ${selected}>${surah['Nama_Surah']}</option>`;
+                });
+                $(targetSelector).html(options);
+            } else {
+                $(targetSelector).html('<option value="">Tidak ada surat untuk juz ini</option>');
+            }
+        },
+        error: function() {
+            $(targetSelector).html('<option value="">Error memuat surat</option>');
+        }
+    });
+}
+
+$.fn.dataTable.ext.errMode = function(settings, helpPage, message) {
+    alert("Data kosong");
+};
 $(document).ready(function() {
     $('#hafalanTable').DataTable({
         "language": {
@@ -744,6 +814,40 @@ $(document).ready(function() {
         const tanggalSetorInput = document.getElementById('tanggal_setor');
         if (!tanggalSetorInput.value) {
             tanggalSetorInput.value = new Date().toISOString().split('T')[0];
+        }
+        
+        // Load surahs for create form
+        const juzValue = document.getElementById('juz').value;
+        const suratValue = document.getElementById('surat').value;
+        if (juzValue) {
+            loadSurahs(juzValue, '#surat', suratValue || null);
+        }
+    });
+
+    // Handle juz change in create modal
+    $(document).on('change', '#juz', function() {
+        const juzValue = this.value;
+        loadSurahs(juzValue, '#surat');
+    });
+
+    // Handle juz change in edit modals
+    $(document).on('change', '[id^="edit_juz_"]', function() {
+        const juzValue = this.value;
+        const hafalanId = this.id.replace('edit_juz_', '');
+        const suratSelector = '#edit_surat_' + hafalanId;
+        const currentSurah = $(suratSelector).val();
+        loadSurahs(juzValue, suratSelector, currentSurah || null);
+    });
+
+    // Handle edit modal opening - load surahs
+    $(document).on('show.bs.modal', function(e) {
+        if (e.target.id && e.target.id.startsWith('modalEdit')) {
+            const hafalanId = e.target.id.replace('modalEdit', '');
+            const juzValue = document.getElementById('edit_juz_' + hafalanId).value;
+            const suratValue = document.getElementById('edit_surat_' + hafalanId).value;
+            if (juzValue) {
+                loadSurahs(juzValue, '#edit_surat_' + hafalanId, suratValue || null);
+            }
         }
     });
 

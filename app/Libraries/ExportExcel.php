@@ -56,15 +56,20 @@ class ExportExcel
         return $this->saveSpreadsheet($spreadsheet);
     }
 
-    public function hafalan(array $rows, string $filename = 'Data_Hafalan.xlsx'): string
+    public function hafalan(array $rows, string $filename = 'Laporan_Mingguan.xlsx'): string
     {
         $spreadsheet = new Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
-        $sheet->setTitle('Data Hafalan');
+        $sheet->setTitle('Laporan Mingguan');
+
+        // Sort by nama_santri
+        usort($rows, function ($a, $b) {
+            return strcmp($a['nama_santri'] ?? '', $b['nama_santri'] ?? '');
+        });
 
         $headers = [
-            'ID', 'Nama Santri', 'Kamar', 'Kelas', 'Juz', 'Halaman',
-            'Surat', 'Tanggal Setor', 'Status', 'Keterangan',
+            'Nama Santri', 'Kamar', 'Kelas', 'Juz', 'Halaman',
+            'Surat', 'Ayat', 'Tanggal Setor', 'Status', 'Keterangan',
         ];
 
         $sheet->fromArray($headers, null, 'A1');
@@ -72,13 +77,13 @@ class ExportExcel
         $excelRows = [];
         foreach ($rows as $row) {
             $excelRows[] = [
-                $row['hafalan_id'] ?? '',
                 $row['nama_santri'] ?? '',
                 $row['kamar'] ?? '',
                 $row['kelas'] ?? '',
                 $row['juz'] ?? '',
                 $row['halaman'] ?? '',
                 $row['surat'] ?? '',
+                $row['ayat'] ?? '',
                 $row['tanggal_setor'] ?? '',
                 $row['status'] ?? '',
                 $row['keterangan'] ?? '',
@@ -92,32 +97,58 @@ class ExportExcel
         return $this->saveSpreadsheet($spreadsheet);
     }
 
-    public function laporan(array $rows, string $filename = 'Data_Laporan.xlsx'): string
+    public function laporan(array $rows, string $filename = 'Laporan_Bulanan.xlsx'): string
     {
         $spreadsheet = new Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
-        $sheet->setTitle('Data Laporan');
+        $sheet->setTitle('Laporan Bulanan');
 
         $headers = [
-            'ID', 'Nama Santri', 'Kamar', 'Kelas', 'Juz', 'Surat',
-            'Status Hafalan', 'Jenis Laporan', 'Tanggal Laporan', 'Tanggal Setor',
+            'Nama Santri', 'Kamar', 'Kelas', 'Juz', 'Surat Awal', 'Ayat Awal',
+            'Surat Akhir', 'Ayat Akhir', 'Jumlah Baris', 'Status Hafalan',
+            'Jenis Laporan', 'Tanggal Laporan', 'Tanggal Setor',
         ];
 
         $sheet->fromArray($headers, null, 'A1');
 
-        $excelRows = [];
+        // Kelompokkan hafalan per santri
+        $hafalanBySantri = [];
         foreach ($rows as $row) {
+            $santriId = $row['santri_id'] ?? null;
+            if (!isset($hafalanBySantri[$santriId])) {
+                $hafalanBySantri[$santriId] = [];
+            }
+            $hafalanBySantri[$santriId][] = $row;
+        }
+
+        $excelRows = [];
+        foreach ($hafalanBySantri as $santriId => $hafalanList) {
+            // Ambil hafalan terakhir dan sebelumnya
+            $lastHafalan = end($hafalanList);
+            $prevHafalan = (count($hafalanList) > 1) ? $hafalanList[count($hafalanList) - 2] : null;
+            
+            // Surat Awal dan Ayat Awal dari hafalan sebelumnya
+            $suratAwal = $prevHafalan ? ($prevHafalan['surat_awal'] ?? $prevHafalan['surat'] ?? '') : '';
+            $ayatAwal = $prevHafalan ? ($prevHafalan['ayat_awal'] ?? $prevHafalan['ayat'] ?? '') : '';
+            
+            // Surat Akhir dan Ayat Akhir dari hafalan terakhir
+            $suratAkhir = $lastHafalan['surat_akhir'] ?? $lastHafalan['surat'] ?? '';
+            $ayatAkhir = $lastHafalan['ayat_akhir'] ?? $lastHafalan['ayat'] ?? '';
+            
             $excelRows[] = [
-                $row['laporan_id'] ?? '',
-                $row['nama_santri'] ?? '',
-                $row['kamar'] ?? '',
-                $row['kelas'] ?? '',
-                $row['juz'] ?? '',
-                $row['surat'] ?? '',
-                $row['status'] ?? '',
-                $row['jenis_laporan'] ?? '',
-                $row['tanggal_laporan'] ?? '',
-                $row['tanggal_setor'] ?? '',
+                $lastHafalan['nama_santri'] ?? '',
+                $lastHafalan['kamar'] ?? '',
+                $lastHafalan['kelas'] ?? '',
+                $lastHafalan['juz'] ?? '',
+                $suratAwal,
+                $ayatAwal,
+                $suratAkhir,
+                $ayatAkhir,
+                $lastHafalan['jumlah_baris'] ?? '',
+                $lastHafalan['status'] ?? '',
+                $lastHafalan['jenis_laporan'] ?? '',
+                $lastHafalan['tanggal_laporan'] ?? '',
+                $lastHafalan['tanggal_setor'] ?? '',
             ];
         }
 
@@ -135,11 +166,9 @@ class ExportExcel
         $this->fillSantriSheet($spreadsheet->getActiveSheet(), $santriObjects);
 
         $hafalanSheet = $spreadsheet->createSheet();
-        $hafalanSheet->setTitle('Data Hafalan');
         $this->fillHafalanSheet($hafalanSheet, $hafalanRows);
 
         $laporanSheet = $spreadsheet->createSheet();
-        $laporanSheet->setTitle('Data Laporan');
         $this->fillLaporanSheet($laporanSheet, $laporanRows);
 
         $spreadsheet->setActiveSheetIndex(0);
@@ -227,21 +256,28 @@ class ExportExcel
 
     private function fillHafalanSheet($sheet, array $rows): void
     {
+        $sheet->setTitle('Laporan Mingguan');
+        
+        // Sort by nama_santri
+        usort($rows, function ($a, $b) {
+            return strcmp($a['nama_santri'] ?? '', $b['nama_santri'] ?? '');
+        });
+        
         $sheet->fromArray([
-            'ID', 'Nama Santri', 'Kamar', 'Kelas', 'Juz', 'Halaman',
-            'Surat', 'Tanggal Setor', 'Status', 'Keterangan',
+            'Nama Santri', 'Kamar', 'Kelas', 'Juz', 'Halaman',
+            'Surat', 'Ayat', 'Tanggal Setor', 'Status', 'Keterangan',
         ], null, 'A1');
 
         $excelRows = [];
         foreach ($rows as $row) {
             $excelRows[] = [
-                $row['hafalan_id'] ?? '',
                 $row['nama_santri'] ?? '',
                 $row['kamar'] ?? '',
                 $row['kelas'] ?? '',
                 $row['juz'] ?? '',
                 $row['halaman'] ?? '',
                 $row['surat'] ?? '',
+                $row['ayat'] ?? '',
                 $row['tanggal_setor'] ?? '',
                 $row['status'] ?? '',
                 $row['keterangan'] ?? '',
@@ -255,24 +291,52 @@ class ExportExcel
 
     private function fillLaporanSheet($sheet, array $rows): void
     {
+        $sheet->setTitle('Laporan Bulanan');
+        
         $sheet->fromArray([
-            'ID', 'Nama Santri', 'Kamar', 'Kelas', 'Juz', 'Surat',
-            'Status Hafalan', 'Jenis Laporan', 'Tanggal Laporan', 'Tanggal Setor',
+            'Nama Santri', 'Kamar', 'Kelas', 'Juz', 'Surat Awal', 'Ayat Awal',
+            'Surat Akhir', 'Ayat Akhir', 'Jumlah Baris', 'Status Hafalan',
+            'Jenis Laporan', 'Tanggal Laporan', 'Tanggal Setor',
         ], null, 'A1');
 
-        $excelRows = [];
+        // Kelompokkan hafalan per santri
+        $hafalanBySantri = [];
         foreach ($rows as $row) {
+            $santriId = $row['santri_id'] ?? null;
+            if (!isset($hafalanBySantri[$santriId])) {
+                $hafalanBySantri[$santriId] = [];
+            }
+            $hafalanBySantri[$santriId][] = $row;
+        }
+
+        $excelRows = [];
+        foreach ($hafalanBySantri as $santriId => $hafalanList) {
+            // Ambil hafalan terakhir dan sebelumnya
+            $lastHafalan = end($hafalanList);
+            $prevHafalan = (count($hafalanList) > 1) ? $hafalanList[count($hafalanList) - 2] : null;
+            
+            // Surat Awal dan Ayat Awal dari hafalan sebelumnya
+            $suratAwal = $prevHafalan ? ($prevHafalan['surat_awal'] ?? $prevHafalan['surat'] ?? '') : '';
+            $ayatAwal = $prevHafalan ? ($prevHafalan['ayat_awal'] ?? $prevHafalan['ayat'] ?? '') : '';
+            
+            // Surat Akhir dan Ayat Akhir dari hafalan terakhir
+            $suratAkhir = $lastHafalan['surat_akhir'] ?? $lastHafalan['surat'] ?? '';
+            $ayatAkhir = $lastHafalan['ayat_akhir'] ?? $lastHafalan['ayat'] ?? '';
+            
             $excelRows[] = [
-                $row['laporan_id'] ?? '',
-                $row['nama_santri'] ?? '',
-                $row['kamar'] ?? '',
-                $row['kelas'] ?? '',
-                $row['juz'] ?? '',
-                $row['surat'] ?? '',
-                $row['status'] ?? '',
-                $row['jenis_laporan'] ?? '',
-                $row['tanggal_laporan'] ?? '',
-                $row['tanggal_setor'] ?? '',
+                $lastHafalan['nama_santri'] ?? '',
+                $lastHafalan['kamar'] ?? '',
+                $lastHafalan['kelas'] ?? '',
+                $lastHafalan['juz'] ?? '',
+                $suratAwal,
+                $ayatAwal,
+                $suratAkhir,
+                $ayatAkhir,
+                $lastHafalan['jumlah_baris'] ?? '',
+                $lastHafalan['status'] ?? '',
+                $lastHafalan['jenis_laporan'] ?? '',
+                $lastHafalan['tanggal_laporan'] ?? '',
+                $lastHafalan['tanggal_setor'] ?? '',
             ];
         }
 

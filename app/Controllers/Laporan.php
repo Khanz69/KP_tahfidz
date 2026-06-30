@@ -19,14 +19,16 @@ class Laporan extends BaseController
     public function index()
     {
         $openEditId = $this->request->getGet('edit_id');
-        $prefillHafalanId = $this->request->getGet('prefill_hafalan_id') ?? $this->request->getGet('hafalan_id');
+        $prefillSantriId = $this->request->getGet('prefill_santri_id') ?? $this->request->getGet('santri_id');
 
+        $santriModel = new \App\Models\SantriModel();
+        
         $data = [
             'title' => 'Data Laporan - Sistem Monitoring Tahfidz',
             'laporan' => $this->laporanModel->getLaporanWithDetails(),
-            'hafalan' => $this->hafalanModel->getHafalanWithSantri(),
+            'santri' => $santriModel->findAll(),
             'openEditId' => $openEditId,
-            'prefillHafalanId' => $prefillHafalanId
+            'prefillSantriId' => $prefillSantriId
         ];
 
         return view('laporan/index', $data);
@@ -34,11 +36,11 @@ class Laporan extends BaseController
 
     public function create()
     {
-        $prefillHafalanId = $this->request->getGet('hafalan_id') ?? $this->request->getGet('prefill_hafalan_id');
+        $prefillSantriId = $this->request->getGet('santri_id') ?? $this->request->getGet('prefill_santri_id');
         $redirectUrl = '/laporan';
 
-        if ($prefillHafalanId) {
-            $redirectUrl .= '?prefill_hafalan_id=' . urlencode($prefillHafalanId);
+        if ($prefillSantriId) {
+            $redirectUrl .= '?prefill_santri_id=' . urlencode($prefillSantriId);
         }
 
         return redirect()->to($redirectUrl);
@@ -47,7 +49,7 @@ class Laporan extends BaseController
     public function store()
     {
         $rules = [
-            'hafalan_id' => 'required|numeric',
+            'santri_id' => 'required|numeric',
             'jenis_laporan' => 'required|in_list[mingguan,bulanan,semesteran]',
             'tanggal_laporan' => 'required|valid_date'
         ];
@@ -63,7 +65,7 @@ class Laporan extends BaseController
         }
 
         $data = [
-            'hafalan_id' => $this->request->getPost('hafalan_id'),
+            'santri_id' => $this->request->getPost('santri_id'),
             'jenis_laporan' => $this->request->getPost('jenis_laporan'),
             'tanggal_laporan' => $this->request->getPost('tanggal_laporan')
         ];
@@ -107,7 +109,7 @@ class Laporan extends BaseController
         }
 
         $rules = [
-            'hafalan_id' => 'required|numeric',
+            'santri_id' => 'required|numeric',
             'jenis_laporan' => 'required|in_list[mingguan,bulanan,semesteran]',
             'tanggal_laporan' => 'required|valid_date'
         ];
@@ -119,7 +121,7 @@ class Laporan extends BaseController
         }
 
         $data = [
-            'hafalan_id' => $this->request->getPost('hafalan_id'),
+            'santri_id' => $this->request->getPost('santri_id'),
             'jenis_laporan' => $this->request->getPost('jenis_laporan'),
             'tanggal_laporan' => $this->request->getPost('tanggal_laporan')
         ];

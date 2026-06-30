@@ -3,22 +3,23 @@
 <?= $this->section('content') ?>
 
 <?php
+    //view/laporan/index.php
     $laporan = $laporan ?? [];
-    $hafalan = $hafalan ?? [];
+    $santri = $santri ?? [];
     $openEditId = $openEditId ?? null;
-    $prefillHafalanId = $prefillHafalanId ?? null;
+    $prefillSantriId = $prefillSantriId ?? null;
     $errorBag = session('errors') ?? [];
     $lastFormType = old('form_type');
     $editingLaporanId = old('laporan_id');
     $openEditModalId = $editingLaporanId ? $editingLaporanId : $openEditId;
-    $shouldOpenCreateModal = $lastFormType === 'create' || !empty($prefillHafalanId);
+    $shouldOpenCreateModal = $lastFormType === 'create' || !empty($prefillSantriId);
     $createHasErrors = $lastFormType === 'create';
     $editHasErrors = $lastFormType === 'edit';
     $showErrorAlert = $errorBag && in_array($lastFormType, ['create', 'edit']);
-    $createHafalanValue = old('hafalan_id', $prefillHafalanId ?? '');
+    $createSantriValue = old('santri_id', $prefillSantriId ?? '');
     $createJenisValue = old('jenis_laporan');
     $createTanggalValue = old('tanggal_laporan');
-    $createHafalanInvalid = $createHasErrors && isset($errorBag['hafalan_id']) ? 'is-invalid' : '';
+    $createSantriInvalid = $createHasErrors && isset($errorBag['santri_id']) ? 'is-invalid' : '';
     $createJenisInvalid = $createHasErrors && isset($errorBag['jenis_laporan']) ? 'is-invalid' : '';
     $createTanggalInvalid = $createHasErrors && isset($errorBag['tanggal_laporan']) ? 'is-invalid' : '';
 ?>
@@ -418,10 +419,10 @@
 <?php foreach ($laporan as $l): ?>
     <?php
         $isEditingCurrent = $editHasErrors && $editingLaporanId == $l['laporan_id'];
-        $selectedHafalanId = $isEditingCurrent && old('hafalan_id') !== null ? old('hafalan_id') : $l['hafalan_id'];
+        $selectedSantriId = $isEditingCurrent && old('santri_id') !== null ? old('santri_id') : $l['santri_id'];
         $selectedJenis = $isEditingCurrent && old('jenis_laporan') !== null ? old('jenis_laporan') : $l['jenis_laporan'];
         $selectedTanggal = $isEditingCurrent && old('tanggal_laporan') !== null ? old('tanggal_laporan') : $l['tanggal_laporan'];
-        $hafalanInvalid = $isEditingCurrent && isset($errorBag['hafalan_id']) ? 'is-invalid' : '';
+        $santriInvalid = $isEditingCurrent && isset($errorBag['santri_id']) ? 'is-invalid' : '';
         $jenisInvalid = $isEditingCurrent && isset($errorBag['jenis_laporan']) ? 'is-invalid' : '';
         $tanggalInvalid = $isEditingCurrent && isset($errorBag['tanggal_laporan']) ? 'is-invalid' : '';
     ?>
@@ -442,25 +443,23 @@
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label for="edit_hafalan_id_<?= $l['laporan_id'] ?>" class="form-label">
-                                    Data Hafalan <span class="text-danger">*</span>
+                                <label for="edit_santri_id_<?= $l['laporan_id'] ?>" class="form-label">
+                                    Santri <span class="text-danger">*</span>
                                 </label>
-                                <select class="form-select <?= $hafalanInvalid ?>" 
-                                        id="edit_hafalan_id_<?= $l['laporan_id'] ?>" 
-                                        name="hafalan_id" 
+                                <select class="form-select <?= $santriInvalid ?>" 
+                                        id="edit_santri_id_<?= $l['laporan_id'] ?>" 
+                                        name="santri_id" 
                                         required>
-                                    <option value="">Pilih Data Hafalan</option>
-                                    <?php foreach ($hafalan as $h): ?>
-                                        <option value="<?= $h['hafalan_id'] ?>" <?= $selectedHafalanId == $h['hafalan_id'] ? 'selected' : '' ?>>
-                                            <?= esc($h['nama_santri']) ?> - Juz <?= $h['juz'] ?>
-                                            <?php if ($h['surat']): ?>(<?= esc($h['surat']) ?>)<?php endif; ?>
-                                            - <?= date('d M Y', strtotime($h['tanggal_setor'])) ?>
+                                    <option value="">Pilih Santri</option>
+                                    <?php foreach ($santri as $s): ?>
+                                        <option value="<?= $s['santri_id'] ?>" <?= $selectedSantriId == $s['santri_id'] ? 'selected' : '' ?>>
+                                            <?= esc($s['nama_santri']) ?> - <?= esc($s['kamar']) ?> (<?= esc($s['kelas']) ?>)
                                         </option>
                                     <?php endforeach; ?>
                                 </select>
-                                <?php if ($hafalanInvalid): ?>
+                                <?php if ($santriInvalid): ?>
                                     <div class="invalid-feedback">
-                                        <?= esc($errorBag['hafalan_id']) ?>
+                                        <?= esc($errorBag['santri_id']) ?>
                                     </div>
                                 <?php endif; ?>
                             </div>
@@ -538,24 +537,20 @@
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <label for="hafalan_id" class="form-label">
-                                Data Hafalan <span class="text-danger">*</span>
+                            <label for="santri_id" class="form-label">
+                                Santri <span class="text-danger">*</span>
                             </label>
-                            <select class="form-select <?= $createHafalanInvalid ?>" id="hafalan_id" name="hafalan_id" required>
-                                <option value="">Pilih Data Hafalan</option>
-                                <?php foreach ($hafalan as $h): ?>
-                                    <option value="<?= $h['hafalan_id'] ?>" <?= $createHafalanValue == $h['hafalan_id'] ? 'selected' : '' ?>>
-                                        <?= esc($h['nama_santri']) ?> - Juz <?= $h['juz'] ?> 
-                                        <?php if ($h['surat']): ?>
-                                            (<?= esc($h['surat']) ?>)
-                                        <?php endif; ?>
-                                        - <?= date('d M Y', strtotime($h['tanggal_setor'])) ?>
+                            <select class="form-select <?= $createSantriInvalid ?>" id="santri_id" name="santri_id" required>
+                                <option value="">Pilih Santri</option>
+                                <?php foreach ($santri as $s): ?>
+                                    <option value="<?= $s['santri_id'] ?>" <?= $createSantriValue == $s['santri_id'] ? 'selected' : '' ?>>
+                                        <?= esc($s['nama_santri']) ?> - <?= esc($s['kamar']) ?> (<?= esc($s['kelas']) ?>)
                                     </option>
                                 <?php endforeach; ?>
                             </select>
-                            <?php if ($createHafalanInvalid): ?>
+                            <?php if ($createSantriInvalid): ?>
                                 <div class="invalid-feedback">
-                                    <?= esc($errorBag['hafalan_id']) ?>
+                                    <?= esc($errorBag['santri_id']) ?>
                                 </div>
                             <?php endif; ?>
                         </div>
@@ -650,6 +645,9 @@
 
 <?= $this->section('scripts') ?>
 <script>
+$.fn.dataTable.ext.errMode = function(settings, helpPage, message) {
+    alert("Data kosong");
+};
 $(document).ready(function() {
     $('#laporanTable').DataTable({
         "language": {

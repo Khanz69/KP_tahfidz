@@ -39,6 +39,7 @@ $routes->group('hafalan', function($routes) {
     $routes->post('update/(:num)', 'Hafalan::update/$1');
     $routes->get('delete/(:num)', 'Hafalan::delete/$1');
     $routes->get('filter', 'Hafalan::filter');
+    $routes->get('get-surah-by-juz', 'Hafalan::getSurahByJuz');
 });
 
 // Laporan Routes

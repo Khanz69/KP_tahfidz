@@ -110,4 +110,25 @@ class QuranLibrary
 		    return null;
 	    };
     }
+
+    public function getSurahByJuz($juz)
+    {
+        // Validate juz
+        if (!isset($this->Juz[$juz - 1])) {
+            return [];
+        }
+
+        $juzData = $this->Juz[$juz - 1];
+        $surahStart = $juzData['Surah_Start'];
+        $surahEnd = $juzData['Surah_End'];
+        
+        $surahs = [];
+        foreach ($this->surah as $surah) {
+            if ($surah['No_Surah'] >= $surahStart && $surah['No_Surah'] <= $surahEnd) {
+                $surahs[] = $surah;
+            }
+        }
+        
+        return $surahs;
+    }
 }
