@@ -195,24 +195,28 @@ class Hafalan extends BaseController
 
     public function getSurahByJuz()
     {
+        /*
         if (!$this->request->isAJAX()) {
             return $this->response->setStatusCode(403);
         }
-
+            */
         $juz = $this->request->getGet('juz');
 
         if (!$juz || !is_numeric($juz)) {
             return $this->response->setJSON([
                 'success' => false,
+                'message' => 'Juz parameter invalid',
                 'surahs' => []
             ]);
         }
 
         $quranLibrary = new \App\Libraries\QuranLibrary();
-        $surahs = $quranLibrary->getSurahByJuz($juz);
+        $surahs = $quranLibrary->getSurahByJuz((int)$juz);
 
         return $this->response->setJSON([
             'success' => true,
+            'juz' => $juz,
+            'count' => count($surahs),
             'surahs' => $surahs
         ]);
     }

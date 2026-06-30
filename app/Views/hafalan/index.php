@@ -777,18 +777,24 @@ function loadSurahs(juzValue, targetSelector, selectedValue = null) {
         data: { juz: juzValue },
         dataType: 'json',
         success: function(response) {
-            if (response.success && response.surahs.length > 0) {
+            console.log('Surah API Response:', response);
+            
+            if (response && response.success && response.surahs && response.surahs.length > 0) {
                 let options = '<option value="">Pilih Surat</option>';
                 response.surahs.forEach(function(surah) {
-                    const selected = selectedValue && selectedValue === surah['Nama_Surah'] ? 'selected' : '';
-                    options += `<option value="${surah['Nama_Surah']}" ${selected}>${surah['Nama_Surah']}</option>`;
+                    const surahName = surah.Nama_Surah || surah['Nama_Surah'];
+                    const selected = selectedValue && selectedValue === surahName ? 'selected' : '';
+                    options += `<option value="${surahName}" ${selected}>${surahName}</option>`;
                 });
                 $(targetSelector).html(options);
+                console.log('Dropdown updated with', response.surahs.length, 'surahs');
             } else {
                 $(targetSelector).html('<option value="">Tidak ada surat untuk juz ini</option>');
+                console.log('No surahs found for juz', juzValue);
             }
         },
-        error: function() {
+        error: function(xhr, status, error) {
+            console.error('Error loading surahs:', status, error, xhr);
             $(targetSelector).html('<option value="">Error memuat surat</option>');
         }
     });
