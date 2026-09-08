@@ -9,7 +9,20 @@
     $santri_stats = $santri_stats ?? [];
     $hafalan_stats = $hafalan_stats ?? [];
     $laporan_stats = $laporan_stats ?? [];
+    $notifikasi_hafalan = $notifikasi_hafalan ?? null;
 ?>
+
+<?php if ($notifikasi_hafalan !== null): ?>
+    <div class="alert alert-warning d-flex align-items-center mb-4" role="alert">
+        <i class="bi bi-exclamation-triangle-fill fs-4 me-3"></i>
+        <div>
+            <strong>Persiapan <?= esc($notifikasi_hafalan['jenis_ujian']) ?>:</strong>
+            tersisa <?= $notifikasi_hafalan['sisa_hari'] ?> hari menuju tanggal <?= date('d M Y', strtotime($notifikasi_hafalan['tanggal_ujian'])) ?>.
+            Terdapat <strong><?= $notifikasi_hafalan['jumlah_belum_selesai'] ?> hafalan</strong>
+            yang belum selesai atau perlu perbaikan.
+        </div>
+    </div>
+<?php endif; ?>
 
 <!-- Statistics Cards -->
 <div class="row mb-4">

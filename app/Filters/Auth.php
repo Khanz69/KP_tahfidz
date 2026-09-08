@@ -18,8 +18,10 @@ class Auth implements FilterInterface
 
         if (! empty($arguments)) {
             $allowed = is_array($arguments) ? $arguments : [$arguments];
+            $allowed = array_map('intval', $allowed);
             $user = $session->get('userData');
             $role = is_object($user) ? ($user->role ?? null) : ($user['role'] ?? null);
+            $role = is_numeric($role) ? (int) $role : null;
 
             if (! in_array($role, $allowed)) {
                 return redirect()->to('/dashboard')->with('error', 'Anda tidak memiliki izin untuk mengakses halaman ini.');

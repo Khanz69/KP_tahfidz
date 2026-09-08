@@ -137,6 +137,13 @@
             <!-- Sidebar -->
             <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
                 <div class="position-sticky pt-3 d-flex flex-column" style="min-height: 100vh;">
+                    <?php
+                        $currentUser = session()->get('userData');
+                        $currentRole = is_object($currentUser)
+                            ? ($currentUser->role ?? null)
+                            : ($currentUser['role'] ?? null);
+                        $isAdmin = (int) $currentRole === 0;
+                    ?>
                     <div class="text-center mb-4">
                         <h4 class="text-white">
                             <i class="bi bi-book"></i>
@@ -151,12 +158,20 @@
                                 Dashboard
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link <?= (strpos(uri_string(), 'sekolah') !== false) ? 'active' : '' ?>" href="<?= base_url('/sekolah') ?>">
-                                <i class="bi bi-building me-2"></i>
-                                Data Sekolah
-                            </a>
-                        </li>
+                        <?php if ($isAdmin): ?>
+                            <li class="nav-item">
+                                <a class="nav-link <?= (strpos(uri_string(), 'sekolah') !== false) ? 'active' : '' ?>" href="<?= base_url('/sekolah') ?>">
+                                    <i class="bi bi-building me-2"></i>
+                                    Data Sekolah
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link <?= (strpos(uri_string(), 'asatidz') !== false) ? 'active' : '' ?>" href="<?= base_url('/asatidz') ?>">
+                                    <i class="bi bi-person-badge me-2"></i>
+                                    Data Asatidz
+                                </a>
+                            </li>
+                        <?php endif; ?>
                         <li class="nav-item">
                             <a class="nav-link <?= (strpos(uri_string(), 'santri') !== false) ? 'active' : '' ?>" href="<?= base_url('/santri') ?>">
                                 <i class="bi bi-people me-2"></i>

@@ -6,6 +6,10 @@ use CodeIgniter\Model;
 
 class UserModel extends Model
 {
+    /** Role numeric sesuai validasi: 0 = admin, 1 = user (asatidz) */
+    public const ROLE_ADMIN = 0;
+    public const ROLE_USER = 1;
+
     protected $table = 'user';
     protected $primaryKey = 'user_id';
     protected $useAutoIncrement = true;
@@ -16,14 +20,16 @@ class UserModel extends Model
         'username',
         'password',
         'nama',
-        'role'
+        'role',
+        'created_at'
     ];
 
     // Dates
-    protected $useTimestamps = true;
+    // Tabel user tidak memiliki kolom updated_at.
+    protected $useTimestamps = false;
     protected $dateFormat = 'datetime';
     protected $createdField = 'created_at';
-    protected $updatedField = 'updated_at';
+    protected $updatedField = '';
     protected $deletedField = 'deleted_at';
 
     // Validation
@@ -66,20 +72,37 @@ class UserModel extends Model
     public function verifyUser($username, $password)
     {
         $user = $this->where('username', $username)->first();
-        
+
         if ($user && password_verify($password, $user['password'])) {
             return $user;
         }
-        
+
         return false;
     }
 
     /**
-     * Get users by role
+     * Get users by role (0 = admin, 1 = user)
      */
     public function getUsersByRole($role)
     {
-        return $this->where('role', $role)->findAll();
+        return $this->where('role', (int) $role)->orderBy('nama', 'ASC')->findAll();
+    }
+
+    /**
+     * Label role: 0 = admin, 1 = user
+     */
+    public static function roleLabel($role): string
+    {
+        return match ((int) $role) {
+            self::ROLE_ADMIN => 'admin',
+            self::ROLE_USER => 'user',
+            default => 'unknown',
+        };
+    }
+
+    public static function isUserRole($role): bool
+    {
+        return (int) $role === self::ROLE_USER;
     }
 
     /**
@@ -90,10 +113,10 @@ class UserModel extends Model
         $builder = $this->db->table('user');
         $builder->select('
             COUNT(*) as total_user,
-            COUNT(CASE WHEN role = "tamir" THEN 1 END) as total_tamir,
-            COUNT(CASE WHEN role = "kepala_tahfizh" THEN 1 END) as total_kepala_tahfizh
+            COUNT(CASE WHEN role = ' . self::ROLE_ADMIN . ' THEN 1 END) as total_admin,
+            COUNT(CASE WHEN role = ' . self::ROLE_USER . ' THEN 1 END) as total_user_role
         ');
-        
+
         return $builder->get()->getRowArray();
     }
 }

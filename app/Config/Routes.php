@@ -24,13 +24,22 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
     $routes->post('/import/process', 'ImportController::process');
 
     // Data Sekolah (kamar + kurikulum)
-    $routes->group('sekolah', function ($routes) {
+    $routes->group('sekolah', ['filter' => 'auth:0'], function ($routes) {
         $routes->get('/', 'SekolahController::index');
         $routes->post('kamar', 'SekolahController::storeKamar');
         $routes->post('kamar/update/(:num)', 'SekolahController::updateKamar/$1');
         $routes->post('kamar/delete/(:num)', 'SekolahController::deleteKamar/$1');
         $routes->post('kurikulum', 'SekolahController::updateKurikulum');
         $routes->post('kurikulum/delete', 'SekolahController::deleteKurikulum');
+    });
+
+    // Data Asatidz (UserModel role user=1 + kamar)
+    $routes->group('asatidz', ['filter' => 'auth:0'], function ($routes) {
+        $routes->get('/', 'AsatidzController::index');
+        $routes->post('/', 'AsatidzController::store');
+        $routes->post('update/(:num)', 'AsatidzController::update/$1');
+        $routes->post('delete/(:num)', 'AsatidzController::delete/$1');
+        $routes->get('reveal/(:num)', 'AsatidzController::revealPassword/$1');
     });
 
     // Santri

@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Libraries\KurikulumLibrary;
 use App\Models\SantriModel;
 use App\Models\HafalanModel;
 use App\Models\LaporanModel;
@@ -19,6 +20,7 @@ class Dashboard extends BaseController
     protected $userModel;
     protected $logImportModel;
     protected $quranLibrary;
+    protected $kurikulumLibrary;
 
     public function __construct()
     {
@@ -28,6 +30,7 @@ class Dashboard extends BaseController
         $this->userModel = new UserModel();
         $this->logImportModel = new LogImportModel();
         $this->quranLibrary = new QuranLibrary();
+        $this->kurikulumLibrary = new KurikulumLibrary();
     }
 
     public function index()
@@ -46,11 +49,42 @@ class Dashboard extends BaseController
             'top_santri_halaman' => $this->getTopSantriByHalaman(10),
             'distribusi_penghafal' => $this->getDistribusiPenghafal(),
             'distribusi_juz' => $this->getDistribusiJuz(),
-            'distribusi_halaman' => $this->getDistribusiHalaman()
+            'distribusi_halaman' => $this->getDistribusiHalaman(),
+            'notifikasi_hafalan' => $this->getNotifikasiHafalan()
         ];
 
 
         return view('dashboard/index', $data);
+    }
+
+    private function getNotifikasiHafalan(): ?array
+    {
+        $kurikulum = $this->kurikulumLibrary->get();
+        $today = new \DateTimeImmutable('today');
+
+        foreach (['UTS' => 'UTS', 'UAS' => 'UAS'] as $dateKey => $examName) {
+            $examDate = \DateTimeImmutable::createFromFormat('!Y-m-d', $kurikulum[$dateKey]);
+            if ($examDate === false) {
+                continue;
+            }
+
+            $notificationStart = $examDate->modify('-14 days');
+            if ($today < $notificationStart || $today >= $examDate) {
+                continue;
+            }
+
+            $builder = $this->hafalanModel->db->table('hafalan');
+            $builder->where('status', 'tidak_lulus');
+
+            return [
+                'jenis_ujian' => $examName,
+                'tanggal_ujian' => $examDate->format('Y-m-d'),
+                'sisa_hari' => (int) $today->diff($examDate)->days,
+                'jumlah_belum_selesai' => (int) $builder->countAllResults(),
+            ];
+        }
+
+        return null;
     }
 
     private function getSantriStats()
