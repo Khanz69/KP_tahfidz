@@ -4,23 +4,27 @@ namespace App\Controllers;
 
 use App\Models\SantriModel;
 use App\Models\HafalanModel;
+use App\Libraries\KamarLibrary;
 
 class Santri extends BaseController
 {
     protected $santriModel;
     protected $hafalanModel;
+    protected $kamarLibrary;
 
     public function __construct()
     {
         $this->santriModel = new SantriModel();
         $this->hafalanModel = new HafalanModel();
+        $this->kamarLibrary = new KamarLibrary();
     }
 
     public function index()
     {
         $data = [
             'title' => 'Data Santri - Sistem Monitoring Tahfidz',
-            'santri' => $this->santriModel->getSantriWithStats()
+            'santri' => $this->santriModel->getSantriWithStats(),
+            'kamar' => $this->kamarLibrary->getAll()
         ];
 
         return view('santri/index', $data);

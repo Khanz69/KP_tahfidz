@@ -3,6 +3,7 @@
 <?= $this->section('content') ?>
 
 <?php $santri = $santri ?? []; 
+    $kamar = $kamar ?? [];
     //view/santri
 ?>
 
@@ -428,11 +429,14 @@
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label for="kamar" class="form-label">Kamar</label>
-                            <input type="text" 
-                                    class="form-control" 
-                                    id="kamar" 
-                                    name="kamar" 
-                                    placeholder="Contoh: Kamar A1">
+                            <select class="form-select" id="kamar" name="kamar">
+                                <option value="">Pilih Kamar</option>
+                                <?php foreach ($kamar as $item): ?>
+                                    <option value="<?= esc($item['Nama_Kamar']) ?>">
+                                        <?= esc($item['Nama_Kamar']) ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
                         </div>
 
                         <div class="col-md-6 mb-3">

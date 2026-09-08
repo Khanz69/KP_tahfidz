@@ -22,7 +22,7 @@ class LogImportModel extends Model
     protected $useTimestamps = true;
     protected $dateFormat = 'datetime';
     protected $createdField = 'tanggal_import';
-    protected $updatedField = 'updated_at';
+    protected $updatedField = ''; // tabel log_import tidak punya kolom update
     protected $deletedField = 'deleted_at';
 
     // Validation

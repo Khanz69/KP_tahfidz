@@ -152,6 +152,12 @@
                             </a>
                         </li>
                         <li class="nav-item">
+                            <a class="nav-link <?= (strpos(uri_string(), 'sekolah') !== false) ? 'active' : '' ?>" href="<?= base_url('/sekolah') ?>">
+                                <i class="bi bi-building me-2"></i>
+                                Data Sekolah
+                            </a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link <?= (strpos(uri_string(), 'santri') !== false) ? 'active' : '' ?>" href="<?= base_url('/santri') ?>">
                                 <i class="bi bi-people me-2"></i>
                                 Data Santri
@@ -173,6 +179,12 @@
                             <a class="nav-link" href="<?= base_url('/dashboard/export') ?>">
                                 <i class="bi bi-download me-2"></i>
                                 Export Data
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link <?= (strpos(uri_string(), 'import') !== false) ? 'active' : '' ?>" href="<?= base_url('/import') ?>">
+                                <i class="bi bi-upload me-2"></i>
+                                Import Data
                             </a>
                         </li>
                         <li class="nav-item">

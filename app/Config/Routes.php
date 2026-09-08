@@ -13,50 +13,63 @@ $routes->post('/login', 'AuthController::loginCheck');
 $routes->get('/logout', 'AuthController::logout');
 
 // Protected routes (require auth)
-$routes->group('', ['filter' => 'auth'], function($routes) {
-    // Dashboard Routes
+$routes->group('', ['filter' => 'auth'], function ($routes) {
+    // Dashboard
     $routes->get('/dashboard', 'Dashboard::index');
     $routes->get('/dashboard/export', 'Dashboard::export');
     $routes->get('/dashboard/export/download/(:alpha)/(:alpha)', 'Dashboard::exportDownload/$1/$2');
 
-$routes->group('santri', function($routes) {
-    $routes->get('/', 'Santri::index');
-    $routes->get('create', 'Santri::create');
-    $routes->post('store', 'Santri::store');
-    $routes->get('detail/(:num)', 'Santri::detail/$1');
-    $routes->get('edit/(:num)', 'Santri::edit/$1');
-    $routes->post('update/(:num)', 'Santri::update/$1');
-    $routes->delete('delete/(:num)', 'Santri::delete/$1');
-});
+    // Import Excel
+    $routes->get('/import', 'ImportController::index');
+    $routes->post('/import/process', 'ImportController::process');
 
+    // Data Sekolah (kamar + kurikulum)
+    $routes->group('sekolah', function ($routes) {
+        $routes->get('/', 'SekolahController::index');
+        $routes->post('kamar', 'SekolahController::storeKamar');
+        $routes->post('kamar/update/(:num)', 'SekolahController::updateKamar/$1');
+        $routes->post('kamar/delete/(:num)', 'SekolahController::deleteKamar/$1');
+        $routes->post('kurikulum', 'SekolahController::updateKurikulum');
+        $routes->post('kurikulum/delete', 'SekolahController::deleteKurikulum');
+    });
 
-// Hafalan Routes
-$routes->group('hafalan', function($routes) {
-    $routes->get('/', 'Hafalan::index');
-    $routes->get('create', 'Hafalan::create');
-    $routes->post('store', 'Hafalan::store');
-    $routes->get('edit/(:num)', 'Hafalan::edit/$1');
-    $routes->post('update/(:num)', 'Hafalan::update/$1');
-    $routes->get('delete/(:num)', 'Hafalan::delete/$1');
-    $routes->get('filter', 'Hafalan::filter');
-    $routes->get('get-surah-by-juz', 'Hafalan::getSurahByJuz');
-});
+    // Santri
+    $routes->group('santri', function ($routes) {
+        $routes->get('/', 'Santri::index');
+        $routes->get('create', 'Santri::create');
+        $routes->post('store', 'Santri::store');
+        $routes->get('detail/(:num)', 'Santri::detail/$1');
+        $routes->get('edit/(:num)', 'Santri::edit/$1');
+        $routes->post('update/(:num)', 'Santri::update/$1');
+        $routes->delete('delete/(:num)', 'Santri::delete/$1');
+    });
 
-// Laporan Routes
-$routes->group('laporan', function($routes) {
-    $routes->get('/', 'Laporan::index');
-    $routes->get('create', 'Laporan::create');
-    $routes->post('store', 'Laporan::store');
-    $routes->get('edit/(:num)', 'Laporan::edit/$1');
-    $routes->post('update/(:num)', 'Laporan::update/$1');
-    $routes->get('delete/(:num)', 'Laporan::delete/$1');
-    $routes->get('jenis/(:alpha)', 'Laporan::jenis/$1');
-    $routes->get('print/(:num)', 'Laporan::print/$1');
-});
+    // Hafalan
+    $routes->group('hafalan', function ($routes) {
+        $routes->get('/', 'Hafalan::index');
+        $routes->get('create', 'Hafalan::create');
+        $routes->post('store', 'Hafalan::store');
+        $routes->get('edit/(:num)', 'Hafalan::edit/$1');
+        $routes->post('update/(:num)', 'Hafalan::update/$1');
+        $routes->get('delete/(:num)', 'Hafalan::delete/$1');
+        $routes->get('filter', 'Hafalan::filter');
+        $routes->get('get-surah-by-juz', 'Hafalan::getSurahByJuz');
+    });
 
-// Default route (fallback)
-$routes->get('/home', 'Home::index');
+    // Laporan
+    $routes->group('laporan', function ($routes) {
+        $routes->get('/', 'Laporan::index');
+        $routes->get('create', 'Laporan::create');
+        $routes->post('store', 'Laporan::store');
+        $routes->get('edit/(:num)', 'Laporan::edit/$1');
+        $routes->post('update/(:num)', 'Laporan::update/$1');
+        $routes->get('delete/(:num)', 'Laporan::delete/$1');
+        $routes->get('jenis/(:alpha)', 'Laporan::jenis/$1');
+        $routes->get('print/(:num)', 'Laporan::print/$1');
+    });
 
+    // Default fallback
+    $routes->get('/home', 'Home::index');
 });
 
 $routes->get('/penilaian', 'PenilaianController::index');
