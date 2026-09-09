@@ -79,6 +79,10 @@
                                         <td><?= esc($laporan['surat']) ?></td>
                                     </tr>
                                     <tr>
+                                        <td><strong>Ayat:</strong></td>
+                                        <td><?= !empty($laporan['ayat']) ? (int) $laporan['ayat'] : '-' ?></td>
+                                    </tr>
+                                    <tr>
                                         <td><strong>Status:</strong></td>
                                         <td>
                                             <?php if ($laporan['status'] == 'lulus'): ?>

@@ -108,6 +108,13 @@ class AsatidzController extends BaseController
         $password = (string) $this->request->getPost('password');
         $nama = trim((string) $this->request->getPost('nama'));
         $kamarId = $this->nullableInt($this->request->getPost('kamar_id'));
+        $role = $this->request->getPost('role');
+
+        if (!in_array((string) $role, ['0', '1'], true)) {
+            return redirect()->to('/asatidz')
+                ->withInput()
+                ->with('error', 'Role yang dipilih tidak valid.');
+        }
 
         $this->userModel->setValidationRule(
             'username',
@@ -117,7 +124,7 @@ class AsatidzController extends BaseController
         $data = [
             'username' => $username,
             'nama' => $nama,
-            'role' => UserModel::ROLE_USER, // 1 = user (asatidz)
+            'role' => (int) $role,
         ];
 
         if (trim($password) !== '') {

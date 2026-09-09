@@ -185,12 +185,13 @@
                                                 title="Edit">
                                             <i class="bi bi-pencil"></i>
                                         </button>
-                                        <a href="<?= base_url('/hafalan/delete/' . $h['hafalan_id']) ?>" 
-                                           class="btn btn-sm btn-outline-danger btn-delete" 
-                                           title="Hapus"
-                                           onclick="return confirm('Apakah Anda yakin ingin menghapus hafalan ini?')">
-                                            <i class="bi bi-trash"></i>
-                                        </a>
+                                        <form action="<?= base_url('/hafalan/delete/' . $h['hafalan_id']) ?>" method="post" class="d-inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus hafalan ini?')">
+                                            <?= csrf_field() ?>
+                                            <input type="hidden" name="_method" value="DELETE">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger btn-delete" title="Hapus">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
                                     </div>
                                 </td>
                             </tr>

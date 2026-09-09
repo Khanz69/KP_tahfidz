@@ -60,6 +60,8 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
         $routes->post('store', 'Hafalan::store');
         $routes->get('edit/(:num)', 'Hafalan::edit/$1');
         $routes->post('update/(:num)', 'Hafalan::update/$1');
+        $routes->post('delete/(:num)', 'Hafalan::delete/$1');
+        $routes->delete('delete/(:num)', 'Hafalan::delete/$1');
         $routes->get('delete/(:num)', 'Hafalan::delete/$1');
         $routes->get('filter', 'Hafalan::filter');
         $routes->get('get-surah-by-juz', 'Hafalan::getSurahByJuz');

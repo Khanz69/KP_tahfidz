@@ -194,6 +194,13 @@
                             <div class="form-text">Isi untuk reset password (akan bisa didekripsi lagi).</div>
                         </div>
                         <div class="mb-3">
+                            <label for="edit_role_<?= $userId ?>" class="form-label">Role</label>
+                            <select name="role" id="edit_role_<?= $userId ?>" class="form-select" required>
+                                <option value="0" <?= (int) ($user['role'] ?? 1) === 0 ? 'selected' : '' ?>>Admin</option>
+                                <option value="1" <?= (int) ($user['role'] ?? 1) === 1 ? 'selected' : '' ?>>User / Asatidz</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
                             <label class="form-label">Kamar</label>
                             <select name="kamar_id" class="form-select">
                                 <option value="">— Tidak ada —</option>
